@@ -264,11 +264,96 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--text-soft);
 /* ───── DIVIDER ───── */
 .divider{height:1px;background:var(--g200);margin:18px 0}
 
-/* ───── RESP ───── */
-@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.sidebar{display:none}.content{padding:18px}}
+/* ───── MOBILE DRAWER OVERLAY ───── */
+#drawer-overlay{display:none;position:fixed;inset:0;background:rgba(15,43,61,.45);z-index:400;backdrop-filter:blur(2px)}
+#drawer-overlay.on{display:block}
+.sidebar{transition:transform .28s cubic-bezier(.4,0,.2,1)}
+
+/* ───── MOBILE BOTTOM NAV ───── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--g200);height:62px;z-index:300;box-shadow:0 -2px 12px rgba(15,43,61,.08)}
+.bn-inner{display:flex;height:100%}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--g400);transition:color .15s;border:none;background:none;font-family:'DM Sans',sans-serif;padding:0;position:relative}
+.bn-item.act{color:var(--teal)}
+.bn-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bn-item span{font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.bn-badge{position:absolute;top:6px;right:calc(50% - 18px);background:var(--gold);color:var(--navy);font-size:.55rem;font-weight:900;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}
+
+/* ───── MOBILE MENU BUTTON ───── */
+.menu-btn{display:none;width:36px;height:36px;border:1px solid var(--g200);background:var(--white);border-radius:var(--rs);align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.menu-btn svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:700px){
+  /* Gate */
+  .gate-wrap{padding:36px 24px;border-radius:18px}
+  .gate-wrap h2{font-size:1.45rem}
+  .role-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .role-btn{padding:16px 12px}
+  .role-btn em{display:none}
+
+  /* Header */
+  header{padding:0 16px;height:56px}
+  .hdr-btn{display:none}
+  .pill{display:none}
+  .menu-btn{display:flex}
+
+  /* Layout */
+  .body{flex-direction:column}
+
+  /* Sidebar — becomes a slide-in drawer on mobile */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;
+    width:260px;z-index:500;
+    transform:translateX(-100%);
+    padding-top:0;
+    box-shadow:var(--shm);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--g200)}
+  .sidebar-close{width:32px;height:32px;border:none;background:var(--g100);border-radius:var(--rs);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .sidebar-close svg{width:16px;height:16px;stroke:var(--text-soft);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Content */
+  .content{padding:16px 14px;padding-bottom:76px}
+
+  /* Grids */
+  .g2,.g3{grid-template-columns:1fr}
+
+  /* Cards */
+  .card{padding:18px}
+
+  /* Goal card */
+  .goal-card{padding:20px}
+  .goal-title{font-size:1.2rem}
+  .goal-stats{gap:16px}
+  .gstat-val{font-size:1.1rem}
+
+  /* Page titles */
+  .pg-title{font-size:1.45rem}
+
+  /* Learner tabs scroll horizontally */
+  .learner-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .learner-tabs::-webkit-scrollbar{display:none}
+  .l-tab{flex-shrink:0}
+
+  /* Msg compose */
+  .msg-compose{flex-direction:row}
+
+  /* Bottom nav */
+  .bottom-nav{display:flex}
+  .sidebar-foot{display:none}
+}
+
+@media(min-width:701px){
+  .sidebar-head,.sidebar-close{display:none}
+  .bottom-nav{display:none}
+}
 </style>
 </head>
 <body>
+
+<!-- DRAWER OVERLAY -->
+<div id="drawer-overlay" onclick="closeDrawer()"></div>
 
 <!-- ══════════ GATE ══════════ -->
 <div id="gate" class="screen on">
@@ -313,31 +398,36 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--text-soft);
       </button>
       <span class="pill pill-teal">Learner</span>
       <div class="av av-teal">JR</div>
+      <button class="menu-btn" onclick="openDrawer('learner-sidebar')" aria-label="Menu"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     </div>
   </header>
   <div class="body">
-    <aside class="sidebar">
+    <aside class="sidebar" id="learner-sidebar">
+      <div class="sidebar-head">
+        <div style="display:flex;align-items:center;gap:8px"><div class="logo-mark" style="width:28px;height:28px;border-radius:7px"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2l2.75 5.5H20l-4.5 4 2 6.5L11 14.5 4.5 18l2-6.5L2 7.5h6.25L11 2z"/></svg></div><strong style="font-family:'Fraunces',serif;font-size:.95rem;color:var(--navy)">Jordan Rivera</strong></div>
+        <button class="sidebar-close" onclick="closeDrawer()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
       <div class="nav-sec">
         <div class="nav-lbl">My Journey</div>
-        <div class="nav-item act" id="ln-home" onclick="lNav('l-home')">
+        <div class="nav-item act" id="ln-home" onclick="lNav('l-home');closeDrawer()">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Overview
         </div>
-        <div class="nav-item" id="ln-checkin" onclick="lNav('l-checkin')">
+        <div class="nav-item" id="ln-checkin" onclick="lNav('l-checkin');closeDrawer()">
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Daily Check-In<span class="nbadge">1</span>
         </div>
-        <div class="nav-item" id="ln-journey" onclick="lNav('l-journey')">
+        <div class="nav-item" id="ln-journey" onclick="lNav('l-journey');closeDrawer()">
           <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>My Progress Log
         </div>
-        <div class="nav-item" id="ln-strategies" onclick="lNav('l-strategies')">
+        <div class="nav-item" id="ln-strategies" onclick="lNav('l-strategies');closeDrawer()">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Coaching Tips
         </div>
       </div>
       <div class="nav-sec">
         <div class="nav-lbl">Sessions</div>
-        <div class="nav-item" id="ln-recap" onclick="lNav('l-recap')">
+        <div class="nav-item" id="ln-recap" onclick="lNav('l-recap');closeDrawer()">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Session Recaps
         </div>
-        <div class="nav-item" id="ln-messages" onclick="lNav('l-messages')">
+        <div class="nav-item" id="ln-messages" onclick="lNav('l-messages');closeDrawer()">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages<span class="nbadge" id="l-msg-badge">1</span>
         </div>
       </div>
@@ -517,6 +607,33 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--text-soft);
       </div>
     </div>
   </div>
+
+  <!-- LEARNER BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav">
+    <button class="bn-item act" id="bn-l-home" onclick="lNav('l-home')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bn-item" id="bn-l-checkin" onclick="lNav('l-checkin')">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Check-In</span>
+      <span class="bn-badge" id="bn-checkin-badge">1</span>
+    </button>
+    <button class="bn-item" id="bn-l-progress" onclick="lNav('l-journey')">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Progress</span>
+    </button>
+    <button class="bn-item" id="bn-l-messages" onclick="lNav('l-messages')">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Messages</span>
+      <span class="bn-badge" id="bn-l-msg-badge">1</span>
+    </button>
+    <button class="bn-item" id="bn-l-more" onclick="openDrawer('learner-sidebar')">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
 </div>
 
 <!-- ══════════ COACH APP ══════════ -->
@@ -533,31 +650,36 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--text-soft);
       </button>
       <span class="pill pill-purple">Coach</span>
       <div class="av av-purple">TW</div>
+      <button class="menu-btn" onclick="openDrawer('coach-sidebar')" aria-label="Menu"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     </div>
   </header>
   <div class="body">
-    <aside class="sidebar">
+    <aside class="sidebar" id="coach-sidebar">
+      <div class="sidebar-head">
+        <div style="display:flex;align-items:center;gap:8px"><div class="logo-mark" style="width:28px;height:28px;border-radius:7px"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2l2.75 5.5H20l-4.5 4 2 6.5L11 14.5 4.5 18l2-6.5L2 7.5h6.25L11 2z"/></svg></div><strong style="font-family:'Fraunces',serif;font-size:.95rem;color:var(--navy)">Coach Taysia</strong></div>
+        <button class="sidebar-close" onclick="closeDrawer()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
       <div class="nav-sec">
         <div class="nav-lbl">Coaching</div>
-        <div class="nav-item act" id="cn-home" onclick="cNav('c-home')">
+        <div class="nav-item act" id="cn-home" onclick="cNav('c-home');closeDrawer()">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>My Learners
         </div>
-        <div class="nav-item" id="cn-prework" onclick="cNav('c-prework')">
+        <div class="nav-item" id="cn-prework" onclick="cNav('c-prework');closeDrawer()">
           <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Session Pre-Work<span class="nbadge">1</span>
         </div>
-        <div class="nav-item" id="cn-signals" onclick="cNav('c-signals')">
+        <div class="nav-item" id="cn-signals" onclick="cNav('c-signals');closeDrawer()">
           <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Learner Signals
         </div>
-        <div class="nav-item" id="cn-recap" onclick="cNav('c-recap')">
+        <div class="nav-item" id="cn-recap" onclick="cNav('c-recap');closeDrawer()">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Log Session Recap
         </div>
-        <div class="nav-item" id="cn-messages" onclick="cNav('c-messages')">
+        <div class="nav-item" id="cn-messages" onclick="cNav('c-messages');closeDrawer()">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages<span class="nbadge" id="c-msg-badge">2</span>
         </div>
       </div>
       <div class="nav-sec">
         <div class="nav-lbl">History</div>
-        <div class="nav-item" id="cn-history" onclick="cNav('c-history')">
+        <div class="nav-item" id="cn-history" onclick="cNav('c-history');closeDrawer()">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Session Archive
         </div>
       </div>
@@ -906,6 +1028,33 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--text-soft);
       </div>
     </div>
   </div>
+
+  <!-- COACH BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav">
+    <button class="bn-item act" id="bn-c-home" onclick="cNav('c-home')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Learners</span>
+    </button>
+    <button class="bn-item" id="bn-c-prework" onclick="cNav('c-prework')">
+      <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Pre-Work</span>
+      <span class="bn-badge">1</span>
+    </button>
+    <button class="bn-item" id="bn-c-signals" onclick="cNav('c-signals')">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Signals</span>
+    </button>
+    <button class="bn-item" id="bn-c-messages" onclick="cNav('c-messages')">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Messages</span>
+      <span class="bn-badge" id="bn-c-msg-badge">2</span>
+    </button>
+    <button class="bn-item" id="bn-c-more" onclick="openDrawer('coach-sidebar')">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
 </div>
 
 <!-- TOAST -->
@@ -916,16 +1065,30 @@ label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--text-soft);
 const today = new Date().toISOString().split('T')[0];
 document.querySelectorAll('input[type=date]').forEach(i => i.value = today);
 
+// ─── DRAWER ───
+function openDrawer(id) {
+  const sidebar = document.getElementById(id);
+  if (sidebar) sidebar.classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.querySelectorAll('.sidebar').forEach(s => s.classList.remove('open'));
+  document.getElementById('drawer-overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
 // ─── ROUTING ───
 function enterAs(role) {
   document.getElementById('gate').classList.remove('on');
   document.getElementById(role + '-app').classList.add('on');
-  // ensure first panel visible
   if (role === 'learner') lNav('l-home');
   else cNav('c-home');
 }
 
 function goGate() {
+  closeDrawer();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
   document.getElementById('gate').classList.add('on');
 }
@@ -948,14 +1111,25 @@ function lNav(id) {
     const el = document.getElementById(n);
     if (el) el.classList.remove('act');
   });
+  // sync bottom nav
+  ['bn-l-home','bn-l-checkin','bn-l-progress','bn-l-messages','bn-l-more'].forEach(b => {
+    const el = document.getElementById(b);
+    if (el) el.classList.remove('act');
+  });
   const panel = document.getElementById(id);
   if (panel) panel.classList.add('act');
   const nav = document.getElementById(lNavIds[id]);
   if (nav) nav.classList.add('act');
-  // clear message badge if opening messages
+  // activate corresponding bottom nav item
+  const bnMap = {'l-home':'bn-l-home','l-checkin':'bn-l-checkin','l-journey':'bn-l-progress','l-messages':'bn-l-messages','l-strategies':'bn-l-more','l-recap':'bn-l-more'};
+  const bnEl = document.getElementById(bnMap[id]);
+  if (bnEl) bnEl.classList.add('act');
+  // clear message badges
   if (id === 'l-messages') {
     const b = document.getElementById('l-msg-badge');
     if (b) b.style.display = 'none';
+    const bb = document.getElementById('bn-l-msg-badge');
+    if (bb) bb.style.display = 'none';
     const hb = document.querySelector('#learner-app .msg-dot');
     if (hb) hb.dataset.count = '0';
   }
@@ -974,13 +1148,24 @@ function cNav(id) {
     const el = document.getElementById(n);
     if (el) el.classList.remove('act');
   });
+  // sync bottom nav
+  ['bn-c-home','bn-c-prework','bn-c-signals','bn-c-messages','bn-c-more'].forEach(b => {
+    const el = document.getElementById(b);
+    if (el) el.classList.remove('act');
+  });
   const panel = document.getElementById(id);
   if (panel) panel.classList.add('act');
   const nav = document.getElementById(cNavIds[id]);
   if (nav) nav.classList.add('act');
+  // activate corresponding bottom nav
+  const bnMap = {'c-home':'bn-c-home','c-prework':'bn-c-prework','c-signals':'bn-c-signals','c-messages':'bn-c-messages','c-recap':'bn-c-more','c-history':'bn-c-more'};
+  const bnEl = document.getElementById(bnMap[id]);
+  if (bnEl) bnEl.classList.add('act');
   if (id === 'c-messages') {
     const b = document.getElementById('c-msg-badge');
     if (b) b.style.display = 'none';
+    const bb = document.getElementById('bn-c-msg-badge');
+    if (bb) bb.style.display = 'none';
     const hb = document.querySelector('#coach-app .msg-dot');
     if (hb) hb.dataset.count = '0';
   }
