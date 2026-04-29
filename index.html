@@ -7,1523 +7,1110 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
 <style>
-  :root {
-    --teal: #1A7F74;
-    --teal-light: #2A9D8F;
-    --teal-pale: #E8F5F3;
-    --navy: #0F2B3D;
-    --navy-mid: #1C3F55;
-    --gold: #E9B84A;
-    --gold-light: #FDF3D9;
-    --white: #FFFFFF;
-    --off-white: #F8F9FA;
-    --gray-100: #F2F4F5;
-    --gray-200: #E4E8EA;
-    --gray-400: #9AADB8;
-    --gray-600: #5C7283;
-    --gray-800: #2E4452;
-    --text: #1C3040;
-    --text-soft: #5C7283;
-    --green-soft: #D1FAE5;
-    --green-ink: #065F46;
-    --amber-soft: #FEF3C7;
-    --amber-ink: #92400E;
-    --red-soft: #FEE2E2;
-    --red-ink: #991B1B;
-    --radius: 14px;
-    --radius-sm: 8px;
-    --shadow: 0 2px 12px rgba(15,43,61,0.08);
-    --shadow-md: 0 6px 24px rgba(15,43,61,0.12);
-  }
+:root {
+  --teal:#1A7F74; --teal-light:#2A9D8F; --teal-pale:#E8F5F3;
+  --navy:#0F2B3D; --navy-mid:#1C3F55;
+  --gold:#E9B84A; --gold-light:#FDF3D9;
+  --white:#FFFFFF; --off-white:#F7F8FA;
+  --g100:#F2F4F5; --g200:#E4E8EA; --g300:#CBD5E1; --g400:#9AADB8; --g600:#5C7283; --g800:#2E4452;
+  --text:#1C3040; --text-soft:#5C7283;
+  --green-bg:#D1FAE5; --green-fg:#065F46;
+  --amber-bg:#FEF3C7; --amber-fg:#92400E;
+  --red-bg:#FEE2E2; --red-fg:#991B1B;
+  --purple-bg:#EDE9FE; --purple-fg:#6D28D9;
+  --r:14px; --rs:8px;
+  --sh:0 2px 12px rgba(15,43,61,.08);
+  --shm:0 6px 24px rgba(15,43,61,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--text);font-size:15px;line-height:1.5}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* ───── SCREENS ───── */
+.screen{display:none;height:100vh;flex-direction:column}
+.screen.on{display:flex}
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--off-white);
-    color: var(--text);
-    min-height: 100vh;
-  }
+/* ───── GATE ───── */
+#gate{background:var(--navy);align-items:center;justify-content:center}
+.gate-wrap{background:var(--white);border-radius:22px;padding:52px 48px;width:500px;max-width:94vw;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.35)}
+.gate-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:36px}
+.logo-mark{width:40px;height:40px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:22px;height:22px}
+.logo-text{text-align:left}
+.logo-text strong{display:block;font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--navy)}
+.logo-text span{font-size:.68rem;color:var(--g400);text-transform:uppercase;letter-spacing:.08em}
+.gate-wrap h2{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:400;color:var(--navy);margin-bottom:8px}
+.gate-wrap p{color:var(--text-soft);font-size:.9rem;margin-bottom:36px;line-height:1.6}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.role-btn{border:2px solid var(--g200);background:var(--white);border-radius:var(--r);padding:24px 18px;cursor:pointer;transition:all .2s;text-align:left;font-family:'DM Sans',sans-serif}
+.role-btn:hover{border-color:var(--teal);background:var(--teal-pale);transform:translateY(-2px);box-shadow:var(--sh)}
+.role-icon{width:42px;height:42px;background:var(--g100);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;margin-bottom:12px;transition:background .2s}
+.role-btn:hover .role-icon{background:var(--teal)}
+.role-icon svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.role-btn:hover .role-icon svg{stroke:white}
+.role-btn strong{display:block;font-size:.95rem;font-weight:600;color:var(--navy);margin-bottom:4px}
+.role-btn em{font-style:normal;font-size:.8rem;color:var(--text-soft);line-height:1.4}
 
-  /* ── ROLE GATE ── */
-  #gate {
-    position: fixed; inset: 0;
-    background: var(--navy);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 9999;
-    transition: opacity .5s ease;
-  }
-  #gate.fade-out { opacity: 0; pointer-events: none; }
+/* ───── HEADER ───── */
+header{background:var(--white);border-bottom:1px solid var(--g200);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.hdr-logo{display:flex;align-items:center;gap:9px}
+.hdr-logo .logo-mark{width:32px;height:32px;border-radius:8px}
+.hdr-logo .logo-mark svg{width:16px;height:16px}
+.hdr-logo strong{font-family:'Fraunces',serif;font-weight:500;font-size:1rem;color:var(--navy)}
+.hdr-logo span{font-size:.62rem;color:var(--g400);text-transform:uppercase;letter-spacing:.07em;display:block;line-height:1}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.pill{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 12px;border-radius:20px}
+.pill-teal{background:var(--teal-pale);color:var(--teal)}
+.pill-purple{background:var(--purple-bg);color:var(--purple-fg)}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.78rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.av-teal{background:var(--teal)}
+.av-purple{background:var(--purple-fg)}
+.hdr-btn{border:1px solid var(--g200);background:var(--white);border-radius:var(--rs);padding:7px 14px;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--text-soft);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s}
+.hdr-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-pale)}
+.hdr-btn svg,.hdr-btn-icon{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.msg-dot{position:relative}
+.msg-dot::after{content:attr(data-count);position:absolute;top:-5px;right:-5px;background:var(--gold);color:var(--navy);font-size:.6rem;font-weight:800;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}
+.msg-dot[data-count="0"]::after{display:none}
 
-  .gate-card {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 52px 48px;
-    width: 480px;
-    max-width: 94vw;
-    text-align: center;
-    box-shadow: 0 32px 80px rgba(0,0,0,0.35);
-  }
+/* ───── LAYOUT ───── */
+.body{display:flex;flex:1;overflow:hidden}
+.sidebar{width:218px;min-width:218px;background:var(--white);border-right:1px solid var(--g200);display:flex;flex-direction:column;overflow-y:auto;padding:20px 0 0}
+.content{flex:1;overflow-y:auto;padding:32px}
+.content-inner{max-width:860px}
 
-  .gate-logo {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    margin-bottom: 32px;
-  }
-  .gate-logo-mark {
-    width: 38px; height: 38px;
-    background: var(--teal);
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .gate-logo-mark svg { width: 20px; height: 20px; }
-  .gate-logo-text { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 500; color: var(--navy); }
-  .gate-logo-sub { font-size: .7rem; color: var(--gray-400); letter-spacing: .08em; text-transform: uppercase; display: block; }
+/* ───── NAV ───── */
+.nav-sec{margin-bottom:6px}
+.nav-lbl{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g400);padding:0 18px 5px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 18px;cursor:pointer;color:var(--text-soft);font-size:.86rem;border-left:3px solid transparent;transition:all .15s;position:relative}
+.nav-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.nav-item:hover{background:var(--g100);color:var(--navy)}
+.nav-item.act{background:var(--teal-pale);color:var(--teal);border-left-color:var(--teal);font-weight:600}
+.nbadge{margin-left:auto;background:var(--gold);color:var(--navy);font-size:.6rem;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.sidebar-foot{margin-top:auto;padding:16px 14px;border-top:1px solid var(--g200);display:flex;flex-direction:column;gap:8px}
+.foot-btn{width:100%;background:var(--g100);border:none;border-radius:var(--rs);padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--text-soft);cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s}
+.foot-btn:hover{background:var(--teal-pale);color:var(--teal)}
+.foot-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foot-btn.logout:hover{background:var(--red-bg);color:var(--red-fg)}
 
-  .gate-card h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.7rem; font-weight: 400;
-    color: var(--navy); margin-bottom: 8px;
-  }
-  .gate-card p { color: var(--text-soft); font-size: .95rem; margin-bottom: 36px; line-height: 1.6; }
+/* ───── PANELS ───── */
+.panel{display:none}
+.panel.act{display:block;animation:fs .28s ease}
+@keyframes fs{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 
-  .role-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* ───── TYPE ───── */
+.pg-title{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:400;color:var(--navy);margin-bottom:4px}
+.pg-sub{color:var(--text-soft);font-size:.88rem;margin-bottom:26px}
+h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.08rem;color:var(--navy);margin-bottom:12px}
 
-  .role-btn {
-    border: 2px solid var(--gray-200);
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 22px 16px;
-    cursor: pointer;
-    transition: all .2s ease;
-    text-align: left;
-  }
-  .role-btn:hover { border-color: var(--teal); background: var(--teal-pale); transform: translateY(-2px); box-shadow: var(--shadow); }
-  .role-btn:hover .role-icon { background: var(--teal); }
-  .role-btn:hover .role-icon svg { stroke: white; }
+/* ───── CARD ───── */
+.card{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-bottom:18px}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-family:'Fraunces',serif;font-weight:400;font-size:1.05rem;color:var(--navy)}
+.badge{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:20px}
+.bg{background:var(--green-bg);color:var(--green-fg)}
+.ba{background:var(--amber-bg);color:var(--amber-fg)}
+.br{background:var(--red-bg);color:var(--red-fg)}
+.bt{background:var(--teal-pale);color:var(--teal)}
+.bp{background:var(--purple-bg);color:var(--purple-fg)}
 
-  .role-icon {
-    width: 40px; height: 40px;
-    background: var(--gray-100);
-    border-radius: var(--radius-sm);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 12px;
-    transition: background .2s;
-  }
-  .role-icon svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; }
+/* ───── GOAL CARD ───── */
+.goal-card{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);border-radius:var(--r);padding:26px;color:white;margin-bottom:18px;position:relative;overflow:hidden}
+.goal-card::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:var(--teal-light);border-radius:50%;opacity:.12}
+.goal-card::after{content:'';position:absolute;bottom:-20px;right:60px;width:80px;height:80px;background:var(--gold);border-radius:50%;opacity:.1}
+.goal-eye{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-light);margin-bottom:7px}
+.goal-title{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:400;margin-bottom:3px}
+.goal-co{font-size:.88rem;opacity:.7;margin-bottom:18px}
+.goal-stats{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.gstat-val{font-size:1.3rem;font-weight:700}
+.gstat-lbl{font-size:.68rem;opacity:.6;text-transform:uppercase;letter-spacing:.06em}
+.pbar-wrap{margin-top:4px}
+.pbar-top{display:flex;justify-content:space-between;font-size:.72rem;opacity:.7;margin-bottom:5px}
+.pbar-track{height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.pbar-fill{height:100%;background:var(--gold);border-radius:3px;transition:width 1.2s ease}
 
-  .role-btn strong { display: block; font-size: .95rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
-  .role-btn span { font-size: .8rem; color: var(--text-soft); line-height: 1.4; }
+/* ───── GRIDS ───── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.sv{font-size:1.75rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:3px}
+.sl{font-size:.76rem;color:var(--text-soft)}
+.sd{font-size:.73rem;margin-top:5px;font-weight:600}
+.up{color:var(--green-fg)} .dn{color:var(--red-fg)}
 
-  /* ── HEADER ── */
-  header {
-    background: var(--white);
-    border-bottom: 1px solid var(--gray-200);
-    padding: 0 32px;
-    height: 64px;
-    display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 100;
-    box-shadow: 0 1px 4px rgba(0,0,0,.04);
-  }
+/* ───── QUESTIONS ───── */
+.qcard{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:22px;margin-bottom:14px;box-shadow:var(--sh)}
+.qstep{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:7px}
+.qtext{font-family:'Fraunces',serif;font-size:1.08rem;font-weight:400;color:var(--navy);margin-bottom:16px;line-height:1.5}
+.mc-opts{display:flex;flex-direction:column;gap:7px}
+.mc-opt{border:2px solid var(--g200);border-radius:var(--rs);padding:11px 15px;cursor:pointer;transition:all .15s;font-size:.87rem;color:var(--text);background:var(--white);text-align:left;font-family:'DM Sans',sans-serif;width:100%}
+.mc-opt:hover,.mc-opt.sel{border-color:var(--teal);background:var(--teal-pale);color:var(--teal);font-weight:600}
+.scale-row{display:flex;gap:8px;flex-wrap:wrap}
+.sc-btn{width:46px;height:46px;border:2px solid var(--g200);border-radius:50%;background:var(--white);cursor:pointer;font-size:.92rem;font-weight:600;color:var(--text-soft);display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'DM Sans',sans-serif}
+.sc-btn:hover,.sc-btn.sel{border-color:var(--teal);background:var(--teal);color:white}
+.scale-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-soft);margin-top:5px}
+textarea{width:100%;border:2px solid var(--g200);border-radius:var(--rs);padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);resize:none;height:100px;outline:none;background:var(--white);transition:border-color .15s}
+textarea:focus{border-color:var(--teal)}
+textarea::placeholder{color:var(--g400)}
+input[type=text],input[type=date],select{width:100%;border:2px solid var(--g200);border-radius:var(--rs);padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:.87rem;color:var(--text);outline:none;background:var(--white);transition:border-color .15s}
+input[type=text]:focus,input[type=date]:focus,select:focus{border-color:var(--teal)}
+label.lbl{display:block;font-size:.76rem;font-weight:600;color:var(--text-soft);margin-bottom:5px}
 
-  .header-logo { display: flex; align-items: center; gap: 10px; }
-  .header-logo-mark {
-    width: 32px; height: 32px;
-    background: var(--teal);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .header-logo-mark svg { width: 16px; height: 16px; }
-  .header-logo-text { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.05rem; color: var(--navy); }
-  .header-logo-sub { font-size: .65rem; color: var(--gray-400); display: block; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
+/* ───── BUTTONS ───── */
+.btn{padding:11px 22px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:600;cursor:pointer;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.btn-p{background:var(--teal);color:white}
+.btn-p:hover{background:var(--teal-light);transform:translateY(-1px);box-shadow:0 4px 14px rgba(26,127,116,.28)}
+.btn-s{background:var(--g100);color:var(--text)}
+.btn-s:hover{background:var(--g200)}
+.btn-o{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.btn-o:hover{background:var(--teal-pale)}
+.btn-sm{padding:7px 14px;font-size:.8rem}
 
-  .header-right { display: flex; align-items: center; gap: 16px; }
+/* ───── JOURNEY / TIMELINE ───── */
+.tj-item{display:flex;gap:14px;padding-bottom:22px;position:relative}
+.tj-item::before{content:'';position:absolute;left:14px;top:30px;width:2px;height:calc(100% - 6px);background:var(--g200)}
+.tj-item:last-child::before{display:none}
+.tj-dot{width:30px;height:30px;min-width:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.tj-dot{background:var(--teal-pale)}
+.tj-dot.star{background:var(--gold-light)}
+.tj-dot svg{width:13px;height:13px;stroke:var(--teal);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tj-dot.star svg{stroke:#B45309}
+.tj-body{padding-top:3px;flex:1}
+.tj-date{font-size:.7rem;color:var(--text-soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.tj-title{font-weight:600;font-size:.88rem;color:var(--navy);margin-bottom:3px}
+.tj-note{font-size:.82rem;color:var(--text-soft);line-height:1.5}
 
-  .role-pill {
-    background: var(--teal-pale);
-    color: var(--teal);
-    font-size: .75rem; font-weight: 600;
-    padding: 4px 12px; border-radius: 20px;
-    text-transform: uppercase; letter-spacing: .06em;
-  }
+/* ───── SIGNALS ───── */
+.sig-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--g100)}
+.sig-row:last-child{border-bottom:none}
+.sig-icon{width:32px;height:32px;background:var(--g100);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sig-icon svg{width:15px;height:15px;stroke:var(--text-soft);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sig-lbl{font-size:.78rem;color:var(--text-soft);margin-bottom:2px}
+.sig-val{font-size:.9rem;font-weight:600;color:var(--navy)}
+.sig-right{margin-left:auto;flex-shrink:0}
 
-  .avatar {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: var(--navy);
-    display: flex; align-items: center; justify-content: center;
-    color: white; font-size: .8rem; font-weight: 600;
-    cursor: pointer;
-  }
+/* ───── TENSION ───── */
+.tension{background:var(--amber-bg);border:1px solid #FDE68A;border-radius:var(--rs);padding:13px 16px;margin-bottom:18px;display:flex;gap:10px;align-items:flex-start}
+.tension svg{width:17px;height:17px;stroke:#D97706;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.tension p{font-size:.84rem;color:#92400E;line-height:1.5}
 
-  /* ── LAYOUT ── */
-  .app { display: none; flex-direction: column; min-height: 100vh; }
-  .app.active { display: flex; }
+/* ───── COMMITMENTS ───── */
+.com-item{display:flex;align-items:flex-start;gap:9px;padding:11px 0;border-bottom:1px solid var(--g100);font-size:.87rem}
+.com-item:last-child{border-bottom:none}
+.cbox{width:21px;height:21px;min-width:21px;border-radius:50%;border:2px solid var(--g300);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:1px;background:var(--white)}
+.cbox:hover{border-color:var(--teal)}
+.cbox.done{background:var(--teal);border-color:var(--teal)}
+.cbox.done::after{content:'✓';color:white;font-size:.58rem;font-weight:900}
+.com-text strong{display:block;font-weight:600;color:var(--navy);margin-bottom:2px}
+.com-text span{font-size:.79rem;color:var(--text-soft)}
 
-  .main { display: flex; flex: 1; }
+/* ───── HISTORY ROWS ───── */
+.hist-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--g100);font-size:.85rem}
+.hist-row:last-child{border-bottom:none}
+.hist-date{color:var(--text-soft);min-width:70px;font-size:.77rem}
+.hist-title{flex:1;font-weight:500;color:var(--navy)}
 
-  /* ── SIDEBAR ── */
-  .sidebar {
-    width: 220px; min-width: 220px;
-    background: var(--white);
-    border-right: 1px solid var(--gray-200);
-    padding: 24px 0;
-    display: flex; flex-direction: column;
-  }
+/* ───── LEARNER SELECTOR (coach) ───── */
+.learner-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.l-tab{border:2px solid var(--g200);background:var(--white);border-radius:var(--r);padding:12px 16px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif}
+.l-tab:hover{border-color:var(--teal);background:var(--teal-pale)}
+.l-tab.sel{border-color:var(--teal);background:var(--teal-pale)}
+.l-tab .lav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.75rem;font-weight:700;flex-shrink:0}
+.l-tab strong{display:block;font-size:.88rem;font-weight:600;color:var(--navy)}
+.l-tab em{font-style:normal;font-size:.75rem;color:var(--text-soft)}
 
-  .nav-section { margin-bottom: 8px; }
-  .nav-label { font-size: .65rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); padding: 0 20px 6px; }
+/* ───── MESSAGING ───── */
+.msg-thread{display:flex;flex-direction:column;gap:14px;max-height:420px;overflow-y:auto;padding:4px 2px 12px;margin-bottom:16px}
+.msg-bubble{max-width:72%;padding:12px 16px;border-radius:16px;font-size:.87rem;line-height:1.55;position:relative}
+.msg-bubble .msg-meta{font-size:.68rem;opacity:.6;margin-top:5px}
+.msg-out{align-self:flex-end;background:var(--teal);color:white;border-bottom-right-radius:4px}
+.msg-in{align-self:flex-start;background:var(--g100);color:var(--text);border-bottom-left-radius:4px}
+.msg-compose{display:flex;gap:10px;align-items:flex-end}
+.msg-compose textarea{height:72px;flex:1;margin:0}
+.unread-line{text-align:center;font-size:.72rem;color:var(--text-soft);margin:8px 0;position:relative}
+.unread-line::before,.unread-line::after{content:'';position:absolute;top:50%;width:calc(50% - 50px);height:1px;background:var(--g200)}
+.unread-line::before{left:0} .unread-line::after{right:0}
 
-  .nav-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 20px;
-    cursor: pointer;
-    transition: all .15s;
-    border-radius: 0;
-    font-size: .88rem;
-    color: var(--text-soft);
-    border-left: 3px solid transparent;
-    position: relative;
-  }
-  .nav-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .nav-item:hover { background: var(--gray-100); color: var(--navy); }
-  .nav-item.active { background: var(--teal-pale); color: var(--teal); border-left-color: var(--teal); font-weight: 600; }
+/* ───── EMPTY ───── */
+.empty{text-align:center;padding:40px 20px;color:var(--text-soft)}
+.empty svg{width:38px;height:38px;stroke:var(--g400);fill:none;stroke-width:1.5;margin-bottom:12px}
+.empty p{font-size:.88rem}
 
-  .nav-badge {
-    margin-left: auto;
-    background: var(--gold);
-    color: var(--navy);
-    font-size: .65rem; font-weight: 700;
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-  }
+/* ───── TOAST ───── */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--navy);color:white;padding:13px 22px;border-radius:12px;font-size:.86rem;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,.25);transition:transform .32s cubic-bezier(.34,1.56,.64,1);z-index:9999;display:flex;align-items:center;gap:9px;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast svg{width:17px;height:17px;stroke:var(--teal-light);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
-  .sidebar-footer {
-    margin-top: auto;
-    padding: 16px 20px;
-    border-top: 1px solid var(--gray-200);
-  }
-  .switch-btn {
-    width: 100%;
-    background: var(--gray-100);
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    font-size: .8rem; color: var(--text-soft);
-    cursor: pointer;
-    display: flex; align-items: center; gap: 8px;
-    transition: all .15s;
-    font-family: 'DM Sans', sans-serif;
-  }
-  .switch-btn:hover { background: var(--teal-pale); color: var(--teal); }
-  .switch-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+/* ───── BARS ───── */
+.skill-bar{margin-bottom:13px}
+.skill-bar-top{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px}
+.skill-bar-top span:first-child{font-weight:600;color:var(--navy)}
+.skill-bar-top span:last-child{color:var(--text-soft);font-size:.76rem}
+.bar-track{height:6px;background:var(--g200);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.bar-teal{background:var(--teal)} .bar-gold{background:var(--gold)} .bar-red{background:#F87171}
 
-  /* ── CONTENT ── */
-  .content { flex: 1; padding: 32px; overflow-y: auto; max-width: 900px; }
+/* ───── MINI CHART ───── */
+.mini-chart{display:flex;align-items:flex-end;gap:7px;height:72px;margin-bottom:7px}
+.mc-bar{flex:1;border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:.63rem;font-weight:700;cursor:default;transition:opacity .15s}
+.mc-bar:hover{opacity:.85}
+.mc-lbl{display:flex;gap:7px;margin-top:0}
+.mc-lbl span{flex:1;text-align:center;font-size:.69rem;color:var(--text-soft)}
 
-  /* ── PANELS ── */
-  .panel { display: none; }
-  .panel.active { display: block; animation: fadeSlide .3s ease; }
+/* ───── COACH NOTE BOX ───── */
+.coach-note-box{background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:0 var(--rs) var(--rs) 0;padding:13px 16px;margin:12px 0;font-size:.87rem;color:var(--navy);line-height:1.6;font-style:italic}
 
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* ───── DIVIDER ───── */
+.divider{height:1px;background:var(--g200);margin:18px 0}
 
-  /* ── TYPOGRAPHY ── */
-  .page-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.8rem; font-weight: 400; color: var(--navy);
-    margin-bottom: 4px;
-  }
-  .page-sub { color: var(--text-soft); font-size: .9rem; margin-bottom: 28px; }
-
-  h3 {
-    font-family: 'Fraunces', serif;
-    font-weight: 400; font-size: 1.15rem;
-    color: var(--navy); margin-bottom: 12px;
-  }
-
-  /* ── CARDS ── */
-  .card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: var(--shadow);
-    margin-bottom: 20px;
-    border: 1px solid var(--gray-200);
-  }
-
-  .card-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .card-title { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.05rem; color: var(--navy); }
-  .card-badge {
-    font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
-    padding: 3px 10px; border-radius: 20px;
-  }
-  .badge-green { background: var(--green-soft); color: var(--green-ink); }
-  .badge-amber { background: var(--amber-soft); color: var(--amber-ink); }
-  .badge-red { background: var(--red-soft); color: var(--red-ink); }
-  .badge-teal { background: var(--teal-pale); color: var(--teal); }
-
-  /* ── GOAL CARD ── */
-  .goal-card {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
-    border-radius: var(--radius);
-    padding: 28px;
-    color: white;
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-  .goal-card::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 160px; height: 160px;
-    background: var(--teal-light);
-    border-radius: 50%;
-    opacity: .12;
-  }
-  .goal-card::after {
-    content: '';
-    position: absolute;
-    bottom: -20px; right: 60px;
-    width: 80px; height: 80px;
-    background: var(--gold);
-    border-radius: 50%;
-    opacity: .1;
-  }
-  .goal-eyebrow {
-    font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
-    color: var(--teal-light); margin-bottom: 8px;
-  }
-  .goal-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 4px; }
-  .goal-company { font-size: .9rem; opacity: .7; margin-bottom: 20px; }
-
-  .goal-meta { display: flex; gap: 24px; flex-wrap: wrap; }
-  .goal-stat { }
-  .goal-stat-value { font-size: 1.3rem; font-weight: 600; }
-  .goal-stat-label { font-size: .72rem; opacity: .6; text-transform: uppercase; letter-spacing: .06em; }
-
-  .progress-bar-wrap { margin-top: 20px; }
-  .progress-bar-label { display: flex; justify-content: space-between; font-size: .75rem; opacity: .7; margin-bottom: 6px; }
-  .progress-bar-track {
-    height: 6px; background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%; background: var(--gold); border-radius: 3px;
-    transition: width 1s ease;
-  }
-
-  /* ── GRID ── */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-
-  .stat-card {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-  }
-  .stat-card-value { font-size: 1.8rem; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 4px; }
-  .stat-card-label { font-size: .78rem; color: var(--text-soft); }
-  .stat-card-delta { font-size: .75rem; margin-top: 6px; font-weight: 600; }
-  .delta-up { color: var(--green-ink); }
-  .delta-down { color: var(--red-ink); }
-
-  /* ── REFLECTIONS / CHECK-IN ── */
-  .question-card {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--radius);
-    padding: 24px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
-  }
-  .q-step { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--teal); margin-bottom: 8px; }
-  .q-text { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 400; color: var(--navy); margin-bottom: 18px; line-height: 1.5; }
-
-  .mc-options { display: flex; flex-direction: column; gap: 8px; }
-  .mc-option {
-    border: 2px solid var(--gray-200);
-    border-radius: var(--radius-sm);
-    padding: 12px 16px;
-    cursor: pointer;
-    transition: all .15s;
-    font-size: .88rem; color: var(--text);
-    background: var(--white);
-  }
-  .mc-option:hover { border-color: var(--teal); background: var(--teal-pale); color: var(--teal); }
-  .mc-option.selected { border-color: var(--teal); background: var(--teal-pale); color: var(--teal); font-weight: 600; }
-
-  .scale-options { display: flex; gap: 8px; flex-wrap: wrap; }
-  .scale-btn {
-    width: 48px; height: 48px;
-    border: 2px solid var(--gray-200);
-    border-radius: 50%;
-    background: var(--white);
-    cursor: pointer;
-    font-size: .95rem; font-weight: 600; color: var(--text-soft);
-    display: flex; align-items: center; justify-content: center;
-    transition: all .15s;
-  }
-  .scale-btn:hover, .scale-btn.selected { border-color: var(--teal); background: var(--teal); color: white; }
-
-  textarea {
-    width: 100%;
-    border: 2px solid var(--gray-200);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: .9rem;
-    color: var(--text);
-    resize: none;
-    height: 110px;
-    transition: border-color .15s;
-    outline: none;
-    background: var(--white);
-  }
-  textarea:focus { border-color: var(--teal); }
-  textarea::placeholder { color: var(--gray-400); }
-
-  /* ── BUTTONS ── */
-  .btn {
-    padding: 12px 24px;
-    border-radius: var(--radius-sm);
-    font-family: 'DM Sans', sans-serif;
-    font-size: .88rem; font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: all .15s;
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-primary { background: var(--teal); color: white; }
-  .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,127,116,.25); }
-  .btn-secondary { background: var(--gray-100); color: var(--text); }
-  .btn-secondary:hover { background: var(--gray-200); }
-  .btn-outline { background: transparent; border: 2px solid var(--teal); color: var(--teal); }
-  .btn-outline:hover { background: var(--teal-pale); }
-  .btn-sm { padding: 8px 16px; font-size: .8rem; }
-
-  /* ── TIMELINE / JOURNEY ── */
-  .journey-item {
-    display: flex; gap: 16px;
-    padding-bottom: 24px;
-    position: relative;
-  }
-  .journey-item::before {
-    content: '';
-    position: absolute;
-    left: 15px; top: 32px;
-    width: 2px; height: calc(100% - 8px);
-    background: var(--gray-200);
-  }
-  .journey-item:last-child::before { display: none; }
-
-  .journey-dot {
-    width: 32px; height: 32px; min-width: 32px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--teal-pale);
-    z-index: 1;
-  }
-  .journey-dot svg { width: 14px; height: 14px; stroke: var(--teal); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .journey-dot.milestone { background: var(--gold-light); }
-  .journey-dot.milestone svg { stroke: #B45309; }
-
-  .journey-content { padding-top: 4px; flex: 1; }
-  .journey-date { font-size: .72rem; color: var(--text-soft); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .06em; }
-  .journey-title { font-weight: 600; font-size: .9rem; color: var(--navy); margin-bottom: 4px; }
-  .journey-note { font-size: .83rem; color: var(--text-soft); line-height: 1.5; }
-
-  /* ── PRE-WORK / COACH VIEW ── */
-  .signal-row {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--gray-100);
-  }
-  .signal-row:last-child { border-bottom: none; }
-  .signal-icon {
-    width: 34px; height: 34px;
-    border-radius: var(--radius-sm);
-    background: var(--gray-100);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .signal-icon svg { width: 16px; height: 16px; stroke: var(--text-soft); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .signal-label { font-size: .82rem; color: var(--text-soft); margin-bottom: 2px; }
-  .signal-value { font-size: .92rem; font-weight: 600; color: var(--navy); }
-  .signal-note { margin-left: auto; font-size: .78rem; }
-
-  /* ── TENSION BANNER ── */
-  .tension-banner {
-    background: var(--amber-soft);
-    border: 1px solid #FDE68A;
-    border-radius: var(--radius-sm);
-    padding: 14px 18px;
-    margin-bottom: 20px;
-    display: flex; gap: 12px; align-items: flex-start;
-  }
-  .tension-banner svg { width: 18px; height: 18px; stroke: #D97706; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 1px; }
-  .tension-banner p { font-size: .85rem; color: #92400E; line-height: 1.5; }
-  .tension-banner strong { font-weight: 700; }
-
-  /* ── SESSION RECAP ── */
-  .recap-meta { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
-  .recap-tag {
-    font-size: .78rem; font-weight: 600;
-    padding: 5px 12px; border-radius: 20px;
-    background: var(--gray-100); color: var(--text-soft);
-    display: flex; align-items: center; gap: 5px;
-  }
-  .recap-tag svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
-
-  .commitment-item {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--gray-100);
-    font-size: .88rem;
-  }
-  .commitment-item:last-child { border-bottom: none; }
-  .check-circle {
-    width: 22px; height: 22px; min-width: 22px;
-    border-radius: 50%;
-    border: 2px solid var(--gray-300, #CBD5E1);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: all .15s;
-    margin-top: 1px;
-  }
-  .check-circle.done { background: var(--teal); border-color: var(--teal); }
-  .check-circle.done::after { content: '✓'; color: white; font-size: .65rem; font-weight: 800; }
-
-  /* ── HISTORY TABLE ── */
-  .history-row {
-    display: flex; gap: 16px; align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--gray-100);
-    font-size: .86rem;
-  }
-  .history-row:last-child { border-bottom: none; }
-  .history-date { color: var(--text-soft); min-width: 90px; font-size: .78rem; }
-  .history-title { flex: 1; font-weight: 500; color: var(--navy); }
-  .history-chip {
-    font-size: .72rem; font-weight: 600; padding: 3px 10px;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
-
-  /* ── EMPTY STATE ── */
-  .empty-state {
-    text-align: center; padding: 48px 24px;
-    color: var(--text-soft);
-  }
-  .empty-state svg { width: 40px; height: 40px; stroke: var(--gray-400); fill: none; stroke-width: 1.5; margin-bottom: 14px; }
-  .empty-state p { font-size: .9rem; }
-
-  /* ── SUCCESS TOAST ── */
-  #toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
-    background: var(--navy); color: white;
-    padding: 14px 24px; border-radius: 12px;
-    font-size: .88rem; font-weight: 500;
-    box-shadow: 0 8px 32px rgba(0,0,0,.25);
-    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
-    z-index: 9000;
-    display: flex; align-items: center; gap: 10px;
-  }
-  #toast.show { transform: translateX(-50%) translateY(0); }
-  #toast svg { width: 18px; height: 18px; stroke: var(--teal-light); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* ── DIVIDER ── */
-  .divider { height: 1px; background: var(--gray-200); margin: 20px 0; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 720px) {
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    .sidebar { display: none; }
-    .content { padding: 20px; }
-  }
+/* ───── RESP ───── */
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.sidebar{display:none}.content{padding:18px}}
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════ ROLE GATE ══════════════════════ -->
-<div id="gate">
-  <div class="gate-card">
+<!-- ══════════ GATE ══════════ -->
+<div id="gate" class="screen on">
+  <div class="gate-wrap">
     <div class="gate-logo">
-      <div class="gate-logo-mark">
-        <svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z"/>
-        </svg>
+      <div class="logo-mark">
+        <svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2l2.75 5.5H20l-4.5 4 2 6.5L11 14.5 4.5 18l2-6.5L2 7.5h6.25L11 2z"/></svg>
       </div>
-      <div>
-        <span class="gate-logo-text">Merit America</span>
-        <span class="gate-logo-sub">Learner Success Portal</span>
+      <div class="logo-text">
+        <strong>Merit America</strong>
+        <span>Learner Success Portal</span>
       </div>
     </div>
-    <h2>Who are you today?</h2>
-    <p>This portal is shared between you and your coach. Choose your role to get started.</p>
-    <div class="role-options">
-      <button class="role-btn" onclick="enterPortal('learner')">
-        <div class="role-icon">
-          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
+    <h2>Welcome back.</h2>
+    <p>This portal is shared between learners and their coach. Choose your role to sign in.</p>
+    <div class="role-grid">
+      <button class="role-btn" onclick="enterAs('learner')">
+        <div class="role-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <strong>I'm a Learner</strong>
-        <span>Log my journey, check in daily, and track my goal</span>
+        <em>Log my journey, check in daily, and track my goal</em>
       </button>
-      <button class="role-btn" onclick="enterPortal('coach')">
-        <div class="role-icon">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
+      <button class="role-btn" onclick="enterAs('coach')">
+        <div class="role-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <strong>I'm a Coach</strong>
-        <span>Review pre-work, check signals, and prepare for our 1:1</span>
+        <em>Review pre-work, check signals, and prepare for our 1:1</em>
       </button>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════ LEARNER APP ══════════════════════ -->
-<div id="learner-app" class="app">
+<!-- ══════════ LEARNER APP ══════════ -->
+<div id="learner-app" class="screen">
   <header>
-    <div class="header-logo">
-      <div class="header-logo-mark">
-        <svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z"/>
-        </svg>
-      </div>
-      <div>
-        <span class="header-logo-text">Merit America</span>
-        <span class="header-logo-sub">Learner Portal</span>
-      </div>
+    <div class="hdr-logo">
+      <div class="logo-mark"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2l2.75 5.5H20l-4.5 4 2 6.5L11 14.5 4.5 18l2-6.5L2 7.5h6.25L11 2z"/></svg></div>
+      <div><strong>Merit America</strong><span>Learner Portal</span></div>
     </div>
-    <div class="header-right">
-      <span class="role-pill">Learner</span>
-      <div class="avatar">JR</div>
+    <div class="hdr-right">
+      <button class="hdr-btn msg-dot" data-count="1" onclick="lNav('l-messages')" title="Messages">
+        <svg viewBox="0 0 24 24" class="hdr-btn-icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+      </button>
+      <span class="pill pill-teal">Learner</span>
+      <div class="av av-teal">JR</div>
     </div>
   </header>
-  <div class="main">
+  <div class="body">
     <aside class="sidebar">
-      <div class="nav-section">
-        <div class="nav-label">My Journey</div>
-        <div class="nav-item active" onclick="showPanel('learner','home')">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Overview
+      <div class="nav-sec">
+        <div class="nav-lbl">My Journey</div>
+        <div class="nav-item act" id="ln-home" onclick="lNav('l-home')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Overview
         </div>
-        <div class="nav-item" onclick="showPanel('learner','checkin')">
-          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          Daily Check-In
-          <span class="nav-badge">1</span>
+        <div class="nav-item" id="ln-checkin" onclick="lNav('l-checkin')">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Daily Check-In<span class="nbadge">1</span>
         </div>
-        <div class="nav-item" onclick="showPanel('learner','journey')">
-          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          My Progress Log
+        <div class="nav-item" id="ln-journey" onclick="lNav('l-journey')">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>My Progress Log
         </div>
-        <div class="nav-item" onclick="showPanel('learner','strategies')">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          Coaching Tips
+        <div class="nav-item" id="ln-strategies" onclick="lNav('l-strategies')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Coaching Tips
         </div>
       </div>
-      <div class="nav-section">
-        <div class="nav-label">Sessions</div>
-        <div class="nav-item" onclick="showPanel('learner','recap')">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          Session Recaps
+      <div class="nav-sec">
+        <div class="nav-lbl">Sessions</div>
+        <div class="nav-item" id="ln-recap" onclick="lNav('l-recap')">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Session Recaps
+        </div>
+        <div class="nav-item" id="ln-messages" onclick="lNav('l-messages')">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages<span class="nbadge" id="l-msg-badge">1</span>
         </div>
       </div>
-      <div class="sidebar-footer">
-        <button class="switch-btn" onclick="goToGate()">
-          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Switch Role
-        </button>
+      <div class="sidebar-foot">
+        <button class="foot-btn" onclick="goGate()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Switch Role</button>
+        <button class="foot-btn logout" onclick="logout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log Out</button>
       </div>
     </aside>
+    <div class="content">
+      <div class="content-inner">
 
-    <main class="content">
-
-      <!-- HOME -->
-      <div id="l-home" class="panel active">
-        <div class="page-title">Good morning, Jordan. 👋</div>
-        <div class="page-sub">Here's where things stand on your path to your goal.</div>
-
-        <!-- GOAL CARD -->
-        <div class="goal-card">
-          <div class="goal-eyebrow">Your Goal</div>
-          <div class="goal-title">Data Technician</div>
-          <div class="goal-company">JPMorgan Chase · Entry-Level · Targeting Q3 2025</div>
-          <div class="goal-meta">
-            <div class="goal-stat">
-              <div class="goal-stat-value">14</div>
-              <div class="goal-stat-label">Weeks In</div>
+        <!-- L HOME -->
+        <div id="l-home" class="panel act">
+          <div class="pg-title">Good morning, Jordan. 👋</div>
+          <div class="pg-sub">Here's where things stand on your path to your goal.</div>
+          <div class="goal-card">
+            <div class="goal-eye">Your Goal</div>
+            <div class="goal-title">Data Technician</div>
+            <div class="goal-co">JPMorgan Chase · Entry-Level · Targeting Q3 2025</div>
+            <div class="goal-stats">
+              <div><div class="gstat-val">14</div><div class="gstat-lbl">Weeks In</div></div>
+              <div><div class="gstat-val">3</div><div class="gstat-lbl">Skills to Close</div></div>
+              <div><div class="gstat-val">6</div><div class="gstat-lbl">Sessions Done</div></div>
             </div>
-            <div class="goal-stat">
-              <div class="goal-stat-value">3</div>
-              <div class="goal-stat-label">Skills to Close</div>
-            </div>
-            <div class="goal-stat">
-              <div class="goal-stat-value">6</div>
-              <div class="goal-stat-label">Sessions Completed</div>
+            <div class="pbar-wrap">
+              <div class="pbar-top"><span>Overall Readiness</span><span>62%</span></div>
+              <div class="pbar-track"><div class="pbar-fill" style="width:62%"></div></div>
             </div>
           </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-label">
-              <span>Overall Readiness</span>
-              <span>62%</span>
+          <div class="g3">
+            <div class="stat-card"><div class="sv">8</div><div class="sl">Modules Completed</div><div class="sd up">↑ 2 this week</div></div>
+            <div class="stat-card"><div class="sv">4</div><div class="sl">Check-Ins Logged</div><div class="sd up">↑ On a streak</div></div>
+            <div class="stat-card"><div class="sv">2</div><div class="sl">Active Roadblocks</div><div class="sd dn">Time & Confidence</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">You have a check-in waiting.</span><span class="badge bt">Today</span></div>
+            <p style="font-size:.87rem;color:var(--text-soft);margin-bottom:16px;line-height:1.6">It only takes 3 minutes. Your honest reflection helps your coach show up prepared — and helps you see your own progress more clearly.</p>
+            <button class="btn btn-p" onclick="lNav('l-checkin')"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/></svg>Start Today's Check-In</button>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Recent Activity</span></div>
+            <div class="tj-item">
+              <div class="tj-dot star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div class="tj-body"><div class="tj-date">Apr 24, 2025</div><div class="tj-title">Completed Google Data Analytics — Module 5</div><div class="tj-note">Scored 91% on the assessment. Your strongest score yet.</div></div>
             </div>
-            <div class="progress-bar-track">
-              <div class="progress-bar-fill" style="width:62%"></div>
+            <div class="tj-item">
+              <div class="tj-dot"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="tj-body"><div class="tj-date">Apr 22, 2025</div><div class="tj-title">1:1 Session with Coach Taysia</div><div class="tj-note">Worked on resume framing for data roles. Committed to 2 LinkedIn outreaches this week.</div></div>
+            </div>
+            <div class="tj-item">
+              <div class="tj-dot"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+              <div class="tj-body"><div class="tj-date">Apr 20, 2025</div><div class="tj-title">Updated Resume — Data Focus Draft</div><div class="tj-note">Added SQL and Tableau. Still need to quantify impact bullets.</div></div>
             </div>
           </div>
         </div>
 
-        <div class="grid-3">
-          <div class="stat-card">
-            <div class="stat-card-value">8</div>
-            <div class="stat-card-label">Modules Completed</div>
-            <div class="stat-card-delta delta-up">↑ 2 this week</div>
+        <!-- L CHECK-IN -->
+        <div id="l-checkin" class="panel">
+          <div class="pg-title">Daily Check-In</div>
+          <div class="pg-sub">A few honest questions — this feeds directly to your coach before your next session.</div>
+          <div id="checkin-form">
+            <div class="qcard"><div class="qstep">Question 1 of 5</div><div class="qtext">How engaged have you been with your coursework this week?</div><div class="mc-opts"><button class="mc-opt" onclick="selMC(this,'q1')">💪 Fully in it — I'm making real progress</button><button class="mc-opt" onclick="selMC(this,'q1')">🙂 Mostly on track, a few slow days</button><button class="mc-opt" onclick="selMC(this,'q1')">😐 Inconsistent — hard to find momentum</button><button class="mc-opt" onclick="selMC(this,'q1')">😔 Struggling — I've barely touched it</button></div></div>
+            <div class="qcard"><div class="qstep">Question 2 of 5</div><div class="qtext">On a scale of 1–5, how close does today feel to your goal?</div><div class="scale-row"><button class="sc-btn" onclick="selScale(this,'q2')">1</button><button class="sc-btn" onclick="selScale(this,'q2')">2</button><button class="sc-btn" onclick="selScale(this,'q2')">3</button><button class="sc-btn" onclick="selScale(this,'q2')">4</button><button class="sc-btn" onclick="selScale(this,'q2')">5</button></div><div class="scale-labels"><span>Far away</span><span>So close</span></div></div>
+            <div class="qcard"><div class="qstep">Question 3 of 5</div><div class="qtext">Is anything blocking you right now — at work, at home, or with the coursework?</div><div class="mc-opts"><button class="mc-opt" onclick="selMC(this,'q3')">🟢 No — things are flowing</button><button class="mc-opt" onclick="selMC(this,'q3')">⏰ Time — my schedule is packed</button><button class="mc-opt" onclick="selMC(this,'q3')">🧩 Technical — I'm stuck on the material</button><button class="mc-opt" onclick="selMC(this,'q3')">😓 Personal — life stuff is getting heavy</button><button class="mc-opt" onclick="selMC(this,'q3')">💭 Motivation — not sure why I'm slowing down</button></div></div>
+            <div class="qcard"><div class="qstep">Question 4 of 5</div><div class="qtext">What's one thing you did this week that moved you forward?</div><textarea id="q4t" placeholder="Even small wins count. What did you do?"></textarea></div>
+            <div class="qcard"><div class="qstep">Question 5 of 5</div><div class="qtext">Is there anything you want your coach to know before your next session?</div><textarea id="q5t" placeholder="Anything on your mind — this goes straight to Coach Taysia."></textarea></div>
+            <button class="btn btn-p" onclick="submitCheckin()">Submit Check-In <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
           </div>
-          <div class="stat-card">
-            <div class="stat-card-value">4</div>
-            <div class="stat-card-label">Check-Ins Logged</div>
-            <div class="stat-card-delta delta-up">↑ On a streak</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-value">2</div>
-            <div class="stat-card-label">Roadblocks Active</div>
-            <div class="stat-card-delta delta-down">↓ Down from 3</div>
+          <div id="checkin-done" style="display:none">
+            <div class="card" style="text-align:center;padding:44px">
+              <div style="width:60px;height:60px;background:var(--teal-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <h3 style="margin-bottom:8px">Check-in submitted. 🎉</h3>
+              <p style="color:var(--text-soft);font-size:.88rem;margin-bottom:22px">Coach Taysia will see this before your next session. Keep going.</p>
+              <button class="btn btn-s btn-sm" onclick="lNav('l-home')">Back to Overview</button>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">You have a check-in waiting.</span>
-            <span class="card-badge badge-teal">Today</span>
+        <!-- L PROGRESS LOG -->
+        <div id="l-journey" class="panel">
+          <div class="pg-title">My Progress Log</div>
+          <div class="pg-sub">Every step matters. This is your record of how far you've come.</div>
+          <div class="card">
+            <h3>Log a New Entry</h3>
+            <div class="g2" style="margin-bottom:12px">
+              <div><label class="lbl">Entry Type</label><select id="etype"><option>Module Completed</option><option>Resume Updated</option><option>Mock Interview Done</option><option>Network Contact Made</option><option>Certification Earned</option><option>Other Win</option><option>Roadblock Noted</option></select></div>
+              <div><label class="lbl">Date</label><input type="date" id="edate"></div>
+            </div>
+            <textarea id="enote" placeholder="What happened? What did you learn or accomplish?" style="height:80px;margin-bottom:12px"></textarea>
+            <button class="btn btn-p btn-sm" onclick="addEntry()">Add Entry</button>
           </div>
-          <p style="font-size:.88rem;color:var(--text-soft);margin-bottom:16px;line-height:1.6;">It only takes 3 minutes. Reflecting regularly helps you — and your coach — stay on the same page.</p>
-          <button class="btn btn-primary" onclick="showPanel('learner','checkin')">
-            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;"><path d="M9 11l3 3L22 4"/></svg>
-            Start Today's Check-In
-          </button>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Progress Timeline</span></div>
+            <div id="journey-list">
+              <div class="tj-item"><div class="tj-dot star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="tj-body"><div class="tj-date">Apr 24, 2025</div><div class="tj-title">Module Completed — Google Data Analytics Mod. 5</div><div class="tj-note">Scored 91%. Strongest performance yet on an assessment.</div></div></div>
+              <div class="tj-item"><div class="tj-dot"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div class="tj-body"><div class="tj-date">Apr 20, 2025</div><div class="tj-title">Resume Updated — Data Focus Draft v2</div><div class="tj-note">Added SQL and Tableau. Still need to quantify impact bullets.</div></div></div>
+              <div class="tj-item"><div class="tj-dot"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="tj-body"><div class="tj-date">Apr 15, 2025</div><div class="tj-title">Network Contact Made — LinkedIn outreach</div><div class="tj-note">Sent 2 connection requests to JPMorgan alumni. One responded.</div></div></div>
+              <div class="tj-item"><div class="tj-dot star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="tj-body"><div class="tj-date">Apr 8, 2025</div><div class="tj-title">Module Completed — Google Data Analytics Mod. 4</div><div class="tj-note">Data cleaning and transformation. Took longer but I got through it.</div></div></div>
+            </div>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Recent Activity</span>
+        <!-- L COACHING TIPS -->
+        <div id="l-strategies" class="panel">
+          <div class="pg-title">Coaching Tips</div>
+          <div class="pg-sub">Strategies and focus areas tailored to where you are right now.</div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Your Focus This Week</span><span class="badge bt">From Apr 22 Session</span></div>
+            <p style="font-size:.87rem;color:var(--text-soft);line-height:1.6;margin-bottom:16px">Coach Taysia flagged that your biggest gap is translating real work experience into data-relevant language. These are your commitments until your next session.</p>
+            <div class="com-item"><div class="cbox" onclick="this.classList.toggle('done')"></div><div class="com-text"><strong>Rewrite 2 resume bullets using the STAR format</strong><span>Focus on outcomes, not just tasks. What changed because of what you did?</span></div></div>
+            <div class="com-item"><div class="cbox done" onclick="this.classList.toggle('done')"></div><div class="com-text"><strong>Send 2 LinkedIn connection requests to data professionals</strong><span>JPMorgan alumni or Google Certificate holders are strong starting points.</span></div></div>
+            <div class="com-item"><div class="cbox" onclick="this.classList.toggle('done')"></div><div class="com-text"><strong>Complete Module 6 — SQL Basics</strong><span>This is a core requirement for your target role. Don't skip it.</span></div></div>
           </div>
-          <div class="journey-item">
-            <div class="journey-dot milestone">
-              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div class="journey-content">
-              <div class="journey-date">Apr 24, 2025</div>
-              <div class="journey-title">Completed Google Data Analytics Module 5</div>
-              <div class="journey-note">Scored 91% on the final assessment. Big win.</div>
-            </div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Reflection Prompt for This Week</span></div>
+            <p style="font-family:'Fraunces',serif;font-size:1.05rem;font-weight:400;color:var(--navy);line-height:1.6;margin-bottom:10px;font-style:italic">"If a hiring manager at JPMorgan asked you right now: 'Tell me about a time you solved a problem with data' — what would you say?"</p>
+            <p style="font-size:.82rem;color:var(--text-soft);line-height:1.6">Jot down your answer before your next session. Coach Taysia will use it to help build your interview story with you.</p>
           </div>
-          <div class="journey-item">
-            <div class="journey-dot">
-              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <div class="journey-content">
-              <div class="journey-date">Apr 22, 2025</div>
-              <div class="journey-title">1:1 Session with Coach Denise</div>
-              <div class="journey-note">Worked on resume framing for data roles. Committed to 2 LinkedIn outreaches this week.</div>
-            </div>
-          </div>
-          <div class="journey-item">
-            <div class="journey-dot">
-              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            </div>
-            <div class="journey-content">
-              <div class="journey-date">Apr 20, 2025</div>
-              <div class="journey-title">Updated Resume — Data Focus Draft</div>
-              <div class="journey-note">Added 3 technical skills. Still need to quantify impact bullets.</div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Dealing With the Time Crunch</span></div>
+            <p style="font-size:.87rem;color:var(--text-soft);margin-bottom:14px;line-height:1.6">You flagged "Time" as a current blocker. Here are a few things that have worked for others in your situation.</p>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <div style="background:var(--g100);border-radius:var(--rs);padding:13px 15px"><div style="font-weight:600;font-size:.87rem;color:var(--navy);margin-bottom:3px">Block 45-minute windows, not hours</div><div style="font-size:.79rem;color:var(--text-soft);line-height:1.5">Two focused 45-minute sessions beats one 3-hour session that never happens.</div></div>
+              <div style="background:var(--g100);border-radius:var(--rs);padding:13px 15px"><div style="font-weight:600;font-size:.87rem;color:var(--navy);margin-bottom:3px">Turn your commute into study time</div><div style="font-size:.79rem;color:var(--text-soft);line-height:1.5">20 minutes a day on transit adds up to 2+ hours a week — more than a full session.</div></div>
             </div>
           </div>
         </div>
+
+        <!-- L SESSION RECAPS -->
+        <div id="l-recap" class="panel">
+          <div class="pg-title">Session Recaps</div>
+          <div class="pg-sub">A shared record of every 1:1 — what was discussed, what was agreed, and what comes next.</div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Most Recent — April 22, 2025</span><span class="badge bg">Completed</span></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+              <span class="badge bt">45 minutes</span>
+              <span class="badge bt">Coach Taysia</span>
+              <span class="badge bt">⚡ Energized</span>
+            </div>
+            <div style="margin-bottom:14px"><div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-soft);margin-bottom:7px">What We Discussed</div><p style="font-size:.87rem;color:var(--text);line-height:1.65">Reviewed resume together. Talked through how to translate logistics and warehouse experience into data-relevant language. Discussed what JPMorgan hiring managers look for in entry-level data candidates. Jordan expressed feeling behind — we reframed that: the data shows you're exactly on pace for Q3.</p></div>
+            <div style="margin-bottom:14px"><div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-soft);margin-bottom:7px">Jordan's Commitments</div>
+              <div class="com-item"><div class="cbox" onclick="this.classList.toggle('done')"></div><div class="com-text"><strong>Rewrite 2 resume bullets using STAR format before next session</strong></div></div>
+              <div class="com-item"><div class="cbox done" onclick="this.classList.toggle('done')"></div><div class="com-text"><strong>Send 2 LinkedIn connection requests to JPMorgan data alumni</strong></div></div>
+              <div class="com-item"><div class="cbox" onclick="this.classList.toggle('done')"></div><div class="com-text"><strong>Complete Module 6 — SQL Basics</strong></div></div>
+            </div>
+            <div><div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-soft);margin-bottom:7px">Coach's Note to You</div><div class="coach-note-box">"Jordan has the experience — it just needs the right framing. The resume work is the biggest unlock. I'm confident in Q3 if we stay consistent. You're closer than you feel."</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Session History</span></div>
+            <div class="hist-row"><span class="hist-date">Apr 22</span><span class="hist-title">Resume Review + Interview Strategy</span><span class="badge bg">Recap Done</span></div>
+            <div class="hist-row"><span class="hist-date">Apr 8</span><span class="hist-title">Goal Alignment + Roadblock Check</span><span class="badge bg">Recap Done</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 25</span><span class="hist-title">Coursework Progress Review</span><span class="badge bg">Recap Done</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 11</span><span class="hist-title">Kickoff — Goal Setting Session</span><span class="badge bt">Milestone</span></div>
+          </div>
+        </div>
+
+        <!-- L MESSAGES -->
+        <div id="l-messages" class="panel">
+          <div class="pg-title">Messages</div>
+          <div class="pg-sub">Direct line to Coach Taysia — between sessions, not just during them.</div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Coach Taysia</span><span class="badge bg">● Online</span></div>
+            <div class="msg-thread" id="l-thread">
+              <div class="msg-bubble msg-in"><div>Hey Jordan! Just wanted to check in — how did Module 5 go? I saw you had it on deck for this week.</div><div class="msg-meta">Coach Taysia · Apr 23, 10:14 AM</div></div>
+              <div class="msg-bubble msg-out"><div>It actually went really well! Got a 91% which surprised me honestly. The data cleaning section finally clicked.</div><div class="msg-meta">You · Apr 23, 11:02 AM</div></div>
+              <div class="msg-bubble msg-in"><div>91%?! That's amazing, Jordan. That's not luck — that's preparation. I'm putting that front and center in our next session. 🎉</div><div class="msg-meta">Coach Taysia · Apr 23, 11:15 AM</div></div>
+              <div class="unread-line">New</div>
+              <div class="msg-bubble msg-in" id="l-new-msg"><div>Quick reminder: our next 1:1 is April 29th at 6pm. Come ready to practice your "tell me about yourself" for a data role. We're building that story together.</div><div class="msg-meta">Coach Taysia · Apr 25, 9:00 AM · Unread</div></div>
+            </div>
+            <div class="msg-compose">
+              <textarea id="l-msg-input" placeholder="Message Coach Taysia..." style="height:72px"></textarea>
+              <button class="btn btn-p" onclick="sendLearnerMsg()" style="align-self:flex-end"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            </div>
+          </div>
+        </div>
+
       </div>
-
-      <!-- DAILY CHECK-IN -->
-      <div id="l-checkin" class="panel">
-        <div class="page-title">Daily Check-In</div>
-        <div class="page-sub">A few honest questions. This feeds directly to your coach before your next session.</div>
-
-        <div id="checkin-form">
-          <!-- Q1 -->
-          <div class="question-card" id="q1">
-            <div class="q-step">Question 1 of 5</div>
-            <div class="q-text">How engaged have you been with your coursework this week?</div>
-            <div class="mc-options">
-              <div class="mc-option" onclick="selectMC(this,'q1')">💪 Fully in it — I'm making real progress</div>
-              <div class="mc-option" onclick="selectMC(this,'q1')">🙂 Mostly on track, a few slow days</div>
-              <div class="mc-option" onclick="selectMC(this,'q1')">😐 Inconsistent — hard to find momentum</div>
-              <div class="mc-option" onclick="selectMC(this,'q1')">😔 Struggling — I've barely touched it</div>
-            </div>
-          </div>
-
-          <!-- Q2 -->
-          <div class="question-card" id="q2">
-            <div class="q-step">Question 2 of 5</div>
-            <div class="q-text">On a scale of 1–5, how close does today feel to your goal?</div>
-            <div class="scale-options">
-              <button class="scale-btn" onclick="selectScale(this,'q2')">1</button>
-              <button class="scale-btn" onclick="selectScale(this,'q2')">2</button>
-              <button class="scale-btn" onclick="selectScale(this,'q2')">3</button>
-              <button class="scale-btn" onclick="selectScale(this,'q2')">4</button>
-              <button class="scale-btn" onclick="selectScale(this,'q2')">5</button>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-soft);margin-top:6px;">
-              <span>Far away</span><span>So close</span>
-            </div>
-          </div>
-
-          <!-- Q3 -->
-          <div class="question-card" id="q3">
-            <div class="q-step">Question 3 of 5</div>
-            <div class="q-text">Is anything blocking you right now — at work, at home, or with the coursework?</div>
-            <div class="mc-options">
-              <div class="mc-option" onclick="selectMC(this,'q3')">🟢 No — things are flowing</div>
-              <div class="mc-option" onclick="selectMC(this,'q3')">⏰ Time — my schedule is packed</div>
-              <div class="mc-option" onclick="selectMC(this,'q3')">🧩 Technical — I'm stuck on the material</div>
-              <div class="mc-option" onclick="selectMC(this,'q3')">😓 Personal — life stuff is getting heavy</div>
-              <div class="mc-option" onclick="selectMC(this,'q3')">💭 Motivation — not sure why I'm slowing down</div>
-            </div>
-          </div>
-
-          <!-- Q4 -->
-          <div class="question-card" id="q4">
-            <div class="q-step">Question 4 of 5</div>
-            <div class="q-text">What's one thing you did this week that moved you forward?</div>
-            <textarea id="q4text" placeholder="Even small wins count. What did you do?"></textarea>
-          </div>
-
-          <!-- Q5 -->
-          <div class="question-card" id="q5">
-            <div class="q-step">Question 5 of 5</div>
-            <div class="q-text">Is there anything you want your coach to know before your next session?</div>
-            <textarea id="q5text" placeholder="Anything on your mind — this goes straight to them."></textarea>
-          </div>
-
-          <button class="btn btn-primary" onclick="submitCheckin()">
-            Submit Check-In
-            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-        </div>
-
-        <div id="checkin-done" style="display:none;">
-          <div class="card" style="text-align:center;padding:48px;">
-            <div style="width:64px;height:64px;background:var(--teal-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
-              <svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <h3 style="margin-bottom:8px;">Check-in complete. 🎉</h3>
-            <p style="color:var(--text-soft);font-size:.9rem;margin-bottom:24px;">Your coach can now see this before your next session. Keep building.</p>
-            <button class="btn btn-secondary btn-sm" onclick="showPanel('learner','home')">Back to Overview</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROGRESS LOG -->
-      <div id="l-journey" class="panel">
-        <div class="page-title">My Progress Log</div>
-        <div class="page-sub">Every step matters. This is your record of how far you've come.</div>
-
-        <div class="card" style="margin-bottom:20px;">
-          <h3>Log a New Entry</h3>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-            <div>
-              <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:6px;">Entry Type</label>
-              <select id="entry-type" style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;background:var(--white);">
-                <option>Module Completed</option>
-                <option>Resume Updated</option>
-                <option>Mock Interview Done</option>
-                <option>Network Contact Made</option>
-                <option>Certification Earned</option>
-                <option>Other Win</option>
-                <option>Roadblock Encountered</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:6px;">Date</label>
-              <input type="date" id="entry-date" style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;background:var(--white);">
-            </div>
-          </div>
-          <textarea id="entry-note" placeholder="What happened? What did you learn or accomplish?" style="height:90px;margin-bottom:12px;"></textarea>
-          <button class="btn btn-primary btn-sm" onclick="addJourneyEntry()">Add Entry</button>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Progress Timeline</span>
-          </div>
-          <div id="journey-list">
-            <div class="journey-item">
-              <div class="journey-dot milestone">
-                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              <div class="journey-content">
-                <div class="journey-date">Apr 24, 2025</div>
-                <div class="journey-title">Module Completed — Google Data Analytics Mod. 5</div>
-                <div class="journey-note">Scored 91%. Strongest performance yet on an assessment.</div>
-              </div>
-            </div>
-            <div class="journey-item">
-              <div class="journey-dot">
-                <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              </div>
-              <div class="journey-content">
-                <div class="journey-date">Apr 20, 2025</div>
-                <div class="journey-title">Resume Updated — Data Focus Draft v2</div>
-                <div class="journey-note">Added SQL and Tableau to skills. Still need to quantify impact bullets.</div>
-              </div>
-            </div>
-            <div class="journey-item">
-              <div class="journey-dot">
-                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <div class="journey-content">
-                <div class="journey-date">Apr 15, 2025</div>
-                <div class="journey-title">Network Contact Made — LinkedIn outreach to JPMorgan alumni</div>
-                <div class="journey-note">Sent 2 connection requests. One responded. Following up this week.</div>
-              </div>
-            </div>
-            <div class="journey-item">
-              <div class="journey-dot milestone">
-                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              <div class="journey-content">
-                <div class="journey-date">Apr 8, 2025</div>
-                <div class="journey-title">Module Completed — Google Data Analytics Mod. 4</div>
-                <div class="journey-note">Data cleaning and transformation. Took longer than expected but I got it.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- COACHING TIPS / STRATEGIES -->
-      <div id="l-strategies" class="panel">
-        <div class="page-title">Coaching Tips</div>
-        <div class="page-sub">Strategies and follow-up actions tailored to where you are right now.</div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Based on Your Last Session</span>
-            <span class="card-badge badge-teal">Apr 22</span>
-          </div>
-          <p style="font-size:.88rem;color:var(--text-soft);line-height:1.65;margin-bottom:16px;">Coach Denise flagged that your biggest gap right now is translating your real work experience into data-relevant language. Here are your focus areas until your next session.</p>
-          <div class="commitment-item">
-            <div class="check-circle" onclick="this.classList.toggle('done')"></div>
-            <div>
-              <div style="font-weight:600;color:var(--navy);margin-bottom:2px;">Rewrite 2 resume bullets using the STAR format</div>
-              <div style="font-size:.8rem;color:var(--text-soft);">Focus on outcomes, not just tasks. What changed because of what you did?</div>
-            </div>
-          </div>
-          <div class="commitment-item">
-            <div class="check-circle done" onclick="this.classList.toggle('done')"></div>
-            <div>
-              <div style="font-weight:600;color:var(--navy);margin-bottom:2px;">Send 2 LinkedIn connection requests to data professionals</div>
-              <div style="font-size:.8rem;color:var(--text-soft);">JPMorgan alumni or Google Certificate holders are good starting points.</div>
-            </div>
-          </div>
-          <div class="commitment-item">
-            <div class="check-circle" onclick="this.classList.toggle('done')"></div>
-            <div>
-              <div style="font-weight:600;color:var(--navy);margin-bottom:2px;">Complete Module 6 before the next 1:1</div>
-              <div style="font-size:.8rem;color:var(--text-soft);">SQL basics — this is a core requirement for your target role.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Reflection Prompt for This Week</span>
-          </div>
-          <p style="font-size:1.05rem;font-family:'Fraunces',serif;font-weight:400;color:var(--navy);line-height:1.6;margin-bottom:12px;font-style:italic;">"If a hiring manager at JPMorgan asked you right now: 'Tell me about a time you solved a problem with data,' — what would you say?"</p>
-          <p style="font-size:.83rem;color:var(--text-soft);line-height:1.6;">Jot down your answer before your next session. Your coach will use it to build your interview story with you.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Roadblock Check</span>
-          </div>
-          <p style="font-size:.88rem;color:var(--text-soft);margin-bottom:16px;line-height:1.6;">You logged "Time" as a current blocker. Here are a few things that have helped others in the same spot.</p>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <div style="background:var(--gray-100);border-radius:var(--radius-sm);padding:14px 16px;">
-              <div style="font-weight:600;font-size:.88rem;color:var(--navy);margin-bottom:4px;">Block 45-minute windows, not hours</div>
-              <div style="font-size:.8rem;color:var(--text-soft);line-height:1.5;">Progress happens in short, consistent bursts. Two 45-minute sessions beats one 3-hour session that never happens.</div>
-            </div>
-            <div style="background:var(--gray-100);border-radius:var(--radius-sm);padding:14px 16px;">
-              <div style="font-weight:600;font-size:.88rem;color:var(--navy);margin-bottom:4px;">Use your commute</div>
-              <div style="font-size:.8rem;color:var(--text-soft);line-height:1.5;">Review flashcards or watch a module video during transit time. 20 minutes a day adds up to 2+ hours a week.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SESSION RECAPS -->
-      <div id="l-recap" class="panel">
-        <div class="page-title">Session Recaps</div>
-        <div class="page-sub">A shared record of every 1:1 — what was discussed, what was agreed, and what comes next.</div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Most Recent Session</span>
-            <span class="card-badge badge-green">Completed</span>
-          </div>
-          <div class="recap-meta">
-            <span class="recap-tag">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              April 22, 2025
-            </span>
-            <span class="recap-tag">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              45 minutes
-            </span>
-            <span class="recap-tag">Coach Denise</span>
-          </div>
-          <div style="margin-bottom:16px;">
-            <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-soft);margin-bottom:8px;">What We Discussed</div>
-            <p style="font-size:.88rem;color:var(--text);line-height:1.65;">Reviewed resume. Discussed strategy for translating warehouse and logistics experience into data-relevant language. Talked through what JPMorgan hiring managers look for in entry-level data candidates. Jordan expressed feeling behind — we reframed that as being exactly on pace for a Q3 target.</p>
-          </div>
-          <div style="margin-bottom:16px;">
-            <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-soft);margin-bottom:8px;">Jordan's Commitments</div>
-            <div class="commitment-item">
-              <div class="check-circle" onclick="this.classList.toggle('done')"></div>
-              <span>Rewrite 2 resume bullets using STAR format before next session</span>
-            </div>
-            <div class="commitment-item">
-              <div class="check-circle done" onclick="this.classList.toggle('done')"></div>
-              <span>Send 2 LinkedIn connection requests to JPMorgan data alumni</span>
-            </div>
-            <div class="commitment-item">
-              <div class="check-circle" onclick="this.classList.toggle('done')"></div>
-              <span>Complete Module 6 — SQL Basics</span>
-            </div>
-          </div>
-          <div>
-            <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-soft);margin-bottom:8px;">Coach's Note</div>
-            <p style="font-size:.88rem;color:var(--text);line-height:1.65;font-style:italic;">"Jordan has the experience — it just needs to be framed in the right language. The biggest unlock will come from the resume work. Confident in Q3 if we stay consistent."</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Session History</span>
-          </div>
-          <div class="history-row">
-            <span class="history-date">Apr 22</span>
-            <span class="history-title">Resume Review + Interview Strategy</span>
-            <span class="history-chip badge-green">Recap Done</span>
-          </div>
-          <div class="history-row">
-            <span class="history-date">Apr 8</span>
-            <span class="history-title">Goal Alignment + Roadblock Check</span>
-            <span class="history-chip badge-green">Recap Done</span>
-          </div>
-          <div class="history-row">
-            <span class="history-date">Mar 25</span>
-            <span class="history-title">Coursework Progress Review</span>
-            <span class="history-chip badge-green">Recap Done</span>
-          </div>
-          <div class="history-row">
-            <span class="history-date">Mar 11</span>
-            <span class="history-title">Kickoff — Goal Setting Session</span>
-            <span class="history-chip badge-teal">Milestone</span>
-          </div>
-        </div>
-      </div>
-
-    </main>
+    </div>
   </div>
 </div>
 
-
-<!-- ══════════════════════ COACH APP ══════════════════════ -->
-<div id="coach-app" class="app">
+<!-- ══════════ COACH APP ══════════ -->
+<div id="coach-app" class="screen">
   <header>
-    <div class="header-logo">
-      <div class="header-logo-mark">
-        <svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z"/>
-        </svg>
-      </div>
-      <div>
-        <span class="header-logo-text">Merit America</span>
-        <span class="header-logo-sub">Coach Portal</span>
-      </div>
+    <div class="hdr-logo">
+      <div class="logo-mark"><svg viewBox="0 0 22 22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2l2.75 5.5H20l-4.5 4 2 6.5L11 14.5 4.5 18l2-6.5L2 7.5h6.25L11 2z"/></svg></div>
+      <div><strong>Merit America</strong><span>Coach Portal</span></div>
     </div>
-    <div class="header-right">
-      <span class="role-pill" style="background:#EDE9FE;color:#6D28D9;">Coach</span>
-      <div class="avatar" style="background:#6D28D9;">DC</div>
+    <div class="hdr-right">
+      <button class="hdr-btn msg-dot" data-count="2" onclick="cNav('c-messages')" title="Messages">
+        <svg viewBox="0 0 24 24" class="hdr-btn-icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+      </button>
+      <span class="pill pill-purple">Coach</span>
+      <div class="av av-purple">TW</div>
     </div>
   </header>
-  <div class="main">
+  <div class="body">
     <aside class="sidebar">
-      <div class="nav-section">
-        <div class="nav-label">Coaching</div>
-        <div class="nav-item active" onclick="showPanel('coach','c-home')">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          My Learners
+      <div class="nav-sec">
+        <div class="nav-lbl">Coaching</div>
+        <div class="nav-item act" id="cn-home" onclick="cNav('c-home')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>My Learners
         </div>
-        <div class="nav-item" onclick="showPanel('coach','c-prework')">
-          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          Session Pre-Work
-          <span class="nav-badge">1</span>
+        <div class="nav-item" id="cn-prework" onclick="cNav('c-prework')">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Session Pre-Work<span class="nbadge">1</span>
         </div>
-        <div class="nav-item" onclick="showPanel('coach','c-signals')">
-          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          Learner Signals
+        <div class="nav-item" id="cn-signals" onclick="cNav('c-signals')">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Learner Signals
         </div>
-        <div class="nav-item" onclick="showPanel('coach','c-recap')">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Log Session Recap
+        <div class="nav-item" id="cn-recap" onclick="cNav('c-recap')">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Log Session Recap
+        </div>
+        <div class="nav-item" id="cn-messages" onclick="cNav('c-messages')">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages<span class="nbadge" id="c-msg-badge">2</span>
         </div>
       </div>
-      <div class="nav-section">
-        <div class="nav-label">History</div>
-        <div class="nav-item" onclick="showPanel('coach','c-history')">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Session Archive
+      <div class="nav-sec">
+        <div class="nav-lbl">History</div>
+        <div class="nav-item" id="cn-history" onclick="cNav('c-history')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Session Archive
         </div>
       </div>
-      <div class="sidebar-footer">
-        <button class="switch-btn" onclick="goToGate()">
-          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Switch Role
-        </button>
+      <div class="sidebar-foot">
+        <button class="foot-btn" onclick="goGate()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Switch Role</button>
+        <button class="foot-btn logout" onclick="logout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log Out</button>
       </div>
     </aside>
+    <div class="content">
+      <div class="content-inner">
 
-    <main class="content">
+        <!-- C HOME — LEARNER LIST -->
+        <div id="c-home" class="panel act">
+          <div class="pg-title">Good morning, Coach Taysia. 👋</div>
+          <div class="pg-sub">You have 3 active learners. Select one to view their full dashboard.</div>
 
-      <!-- COACH HOME -->
-      <div id="c-home" class="panel active">
-        <div class="page-title">Good morning, Coach Denise. 👋</div>
-        <div class="page-sub">You have 1 learner with a session this week. Here's a quick look.</div>
+          <!-- LEARNER CARDS -->
+          <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px">
 
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Jordan Rivera</span>
-            <span class="card-badge badge-green">On Track</span>
-          </div>
-
-          <div class="goal-card" style="margin-bottom:0;">
-            <div class="goal-eyebrow">Shared Goal</div>
-            <div class="goal-title">Data Technician</div>
-            <div class="goal-company">JPMorgan Chase · Targeting Q3 2025</div>
-            <div class="goal-meta">
-              <div class="goal-stat">
-                <div class="goal-stat-value">14</div>
-                <div class="goal-stat-label">Weeks In</div>
+            <!-- Jordan -->
+            <div class="card" style="cursor:pointer;transition:box-shadow .15s" onclick="selectLearner('jordan');cNav('c-prework')" onmouseover="this.style.boxShadow='0 6px 24px rgba(26,127,116,.15)'" onmouseout="this.style.boxShadow=''">
+              <div style="display:flex;align-items:center;gap:14px">
+                <div class="av av-teal" style="width:46px;height:46px;font-size:.88rem;flex-shrink:0">JR</div>
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                    <strong style="font-size:.95rem;color:var(--navy)">Jordan Rivera</strong>
+                    <span class="badge bg">On Track</span>
+                  </div>
+                  <div style="font-size:.8rem;color:var(--text-soft)">Data Technician → JPMorgan Chase · Week 14</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0">
+                  <div style="font-size:1.2rem;font-weight:700;color:var(--navy)">62%</div>
+                  <div style="font-size:.7rem;color:var(--text-soft)">Readiness</div>
+                </div>
               </div>
-              <div class="goal-stat">
-                <div class="goal-stat-value">6</div>
-                <div class="goal-stat-label">Sessions Done</div>
+              <div style="margin-top:12px">
+                <div class="pbar-track" style="background:var(--g200)"><div class="pbar-fill" style="width:62%;background:var(--teal)"></div></div>
               </div>
-              <div class="goal-stat">
-                <div class="goal-stat-value">62%</div>
-                <div class="goal-stat-label">Readiness</div>
-              </div>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar-label">
-                <span>Overall Progress</span>
-                <span>62%</span>
-              </div>
-              <div class="progress-bar-track">
-                <div class="progress-bar-fill" style="width:62%"></div>
+              <div style="display:flex;gap:10px;margin-top:10px;font-size:.78rem;color:var(--text-soft)">
+                <span>📋 Check-in received today</span>
+                <span>·</span>
+                <span>📅 Next 1:1: Apr 29</span>
+                <span>·</span>
+                <span style="color:#D97706;font-weight:600">⚠ Confidence gap flagged</span>
               </div>
             </div>
-          </div>
 
-          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="showPanel('coach','c-prework')">View Pre-Work</button>
-            <button class="btn btn-outline btn-sm" onclick="showPanel('coach','c-signals')">Check Signals</button>
+            <!-- Marcus -->
+            <div class="card" style="cursor:pointer;transition:box-shadow .15s" onclick="selectLearner('marcus');cNav('c-prework')" onmouseover="this.style.boxShadow='0 6px 24px rgba(26,127,116,.15)'" onmouseout="this.style.boxShadow=''">
+              <div style="display:flex;align-items:center;gap:14px">
+                <div class="av" style="width:46px;height:46px;font-size:.88rem;flex-shrink:0;background:#7C3AED">MT</div>
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                    <strong style="font-size:.95rem;color:var(--navy)">Marcus Thomas</strong>
+                    <span class="badge ba">Needs Attention</span>
+                  </div>
+                  <div style="font-size:.8rem;color:var(--text-soft)">IT Support Specialist → Amazon · Week 9</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0">
+                  <div style="font-size:1.2rem;font-weight:700;color:var(--navy)">38%</div>
+                  <div style="font-size:.7rem;color:var(--text-soft)">Readiness</div>
+                </div>
+              </div>
+              <div style="margin-top:12px">
+                <div class="pbar-track" style="background:var(--g200)"><div class="pbar-fill" style="width:38%;background:#F59E0B"></div></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:10px;font-size:.78rem;color:var(--text-soft)">
+                <span>📋 No check-in this week</span>
+                <span>·</span>
+                <span>📅 Next 1:1: May 1</span>
+                <span>·</span>
+                <span style="color:var(--red-fg);font-weight:600">🚨 Engagement dropped</span>
+              </div>
+            </div>
+
+            <!-- Priya -->
+            <div class="card" style="cursor:pointer;transition:box-shadow .15s" onclick="selectLearner('priya');cNav('c-prework')" onmouseover="this.style.boxShadow='0 6px 24px rgba(26,127,116,.15)'" onmouseout="this.style.boxShadow=''">
+              <div style="display:flex;align-items:center;gap:14px">
+                <div class="av" style="width:46px;height:46px;font-size:.88rem;flex-shrink:0;background:#0D9488">PS</div>
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                    <strong style="font-size:.95rem;color:var(--navy)">Priya Singh</strong>
+                    <span class="badge bg">Thriving</span>
+                  </div>
+                  <div style="font-size:.8rem;color:var(--text-soft)">Data Analyst → Google · Week 19</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0">
+                  <div style="font-size:1.2rem;font-weight:700;color:var(--navy)">84%</div>
+                  <div style="font-size:.7rem;color:var(--text-soft)">Readiness</div>
+                </div>
+              </div>
+              <div style="margin-top:12px">
+                <div class="pbar-track" style="background:var(--g200)"><div class="pbar-fill" style="width:84%;background:var(--green-fg)"></div></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:10px;font-size:.78rem;color:var(--text-soft)">
+                <span>📋 Check-in received yesterday</span>
+                <span>·</span>
+                <span>📅 Next 1:1: Apr 30</span>
+                <span>·</span>
+                <span style="color:var(--green-fg);font-weight:600">✅ Interview stage reached</span>
+              </div>
+            </div>
+
           </div>
         </div>
+
+        <!-- C PRE-WORK -->
+        <div id="c-prework" class="panel">
+          <div class="pg-title">Session Pre-Work</div>
+          <div class="pg-sub" id="prework-sub">Reviewing latest check-in data before your 1:1.</div>
+
+          <div class="learner-tabs" id="prework-tabs">
+            <div class="l-tab sel" id="tab-jordan" onclick="selectLearner('jordan')"><div class="lav av-teal">JR</div><div><strong>Jordan Rivera</strong><em>Apr 29 · 6:00 PM</em></div></div>
+            <div class="l-tab" id="tab-marcus" onclick="selectLearner('marcus')"><div class="lav" style="background:#7C3AED">MT</div><div><strong>Marcus Thomas</strong><em>May 1 · 5:30 PM</em></div></div>
+            <div class="l-tab" id="tab-priya" onclick="selectLearner('priya')"><div class="lav" style="background:#0D9488">PS</div><div><strong>Priya Singh</strong><em>Apr 30 · 7:00 PM</em></div></div>
+          </div>
+
+          <!-- JORDAN PRE-WORK -->
+          <div id="pw-jordan">
+            <div class="tension"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p><strong>Coaching signal:</strong> Jordan rates goal proximity at 3/5 but completed Module 5 with a 91%. There's a <strong>confidence gap</strong> worth surfacing — what they're doing doesn't match how they feel about it.</p></div>
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">Latest Check-In — April 25</span><span class="badge bt">2 days ago</span></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/></svg></div><div><div class="sig-lbl">Engagement</div><div class="sig-val">Mostly on track, a few slow days</div></div><div class="sig-right"><span class="badge ba">Watch</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><div class="sig-lbl">Goal Proximity (1–5)</div><div class="sig-val">3 out of 5</div></div><div class="sig-right"><span class="badge ba">⚠ Confidence gap</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div><div class="sig-lbl">Current Blocker</div><div class="sig-val">Time — schedule is packed</div></div><div class="sig-right"><span class="badge br">Active</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="sig-lbl">Win This Week</div><div class="sig-val" style="font-weight:400;font-size:.87rem">"Finished module 5 and got a 91%. Really proud of that score."</div></div><div class="sig-right"><span class="badge bg">Win</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="sig-lbl">Message to Coach</div><div class="sig-val" style="font-weight:400;font-size:.87rem">"I feel like I know the material but I don't know how to talk about it in interviews. That scares me."</div></div></div>
+            </div>
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">Suggested Focus for This Session</span></div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="background:var(--teal-pale);border-radius:var(--rs);padding:13px 15px;border-left:3px solid var(--teal)"><div style="font-weight:700;font-size:.86rem;color:var(--teal);margin-bottom:3px">1. Name the confidence gap</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Jordan scored 91% but feels 3/5 close. Surface this. Help them see that competence is building even when confidence lags.</div></div>
+                <div style="background:var(--amber-bg);border-radius:var(--rs);padding:13px 15px;border-left:3px solid #D97706"><div style="font-weight:700;font-size:.86rem;color:#92400E;margin-bottom:3px">2. Address the interview fear directly</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Jordan said "that scares me" — this is the session to start building their interview story with a live practice.</div></div>
+                <div style="background:var(--g100);border-radius:var(--rs);padding:13px 15px;border-left:3px solid var(--g400)"><div style="font-weight:700;font-size:.86rem;color:var(--navy);margin-bottom:3px">3. Time management — practical, not preachy</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">The time blocker is real. Ask Jordan to walk through a typical week and find 3 study windows together.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MARCUS PRE-WORK -->
+          <div id="pw-marcus" style="display:none">
+            <div class="tension" style="background:var(--red-bg);border-color:#FCA5A5"><svg viewBox="0 0 24 24" style="stroke:var(--red-fg)"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p style="color:var(--red-fg)"><strong>Urgent signal:</strong> Marcus has not submitted a check-in in 10 days and module completion has stalled at 3. Activity dropped sharply the week of April 14. This needs direct, compassionate exploration — not a progress review.</p></div>
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">Last Check-In — April 15</span><span class="badge br">10 days ago</span></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/></svg></div><div><div class="sig-lbl">Engagement</div><div class="sig-val">Struggling — I've barely touched it</div></div><div class="sig-right"><span class="badge br">Low</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div><div><div class="sig-lbl">Goal Proximity (1–5)</div><div class="sig-val">2 out of 5</div></div><div class="sig-right"><span class="badge br">Low</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div><div class="sig-lbl">Blocker</div><div class="sig-val">Personal — life stuff is getting heavy</div></div><div class="sig-right"><span class="badge br">Active</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="sig-lbl">Message to Coach</div><div class="sig-val" style="font-weight:400;font-size:.87rem">"I'm going through something at home. I haven't been able to focus. I don't want to fall behind but I don't know how to catch up right now."</div></div></div>
+            </div>
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">Suggested Focus for This Session</span></div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="background:var(--red-bg);border-radius:var(--rs);padding:13px 15px;border-left:3px solid var(--red-fg)"><div style="font-weight:700;font-size:.86rem;color:var(--red-fg);margin-bottom:3px">1. Lead with the human, not the homework</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Marcus said something hard is happening at home. Don't open with modules. Open with "How are you actually doing?" and let him set the pace.</div></div>
+                <div style="background:var(--amber-bg);border-radius:var(--rs);padding:13px 15px;border-left:3px solid #D97706"><div style="font-weight:700;font-size:.86rem;color:#92400E;margin-bottom:3px">2. Co-create a re-entry plan</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">If Marcus is ready, build a reduced commitment plan together — even 2 hours/week keeps momentum alive. Don't prescribe it, build it with him.</div></div>
+                <div style="background:var(--g100);border-radius:var(--rs);padding:13px 15px;border-left:3px solid var(--g400)"><div style="font-weight:700;font-size:.86rem;color:var(--navy);margin-bottom:3px">3. Remind him the goal is still his</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Marcus said "I don't want to fall behind." That's motivation speaking. Reinforce that a pause is not a stop.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRIYA PRE-WORK -->
+          <div id="pw-priya" style="display:none">
+            <div class="tension" style="background:var(--green-bg);border-color:#6EE7B7"><svg viewBox="0 0 24 24" style="stroke:var(--green-fg)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="color:var(--green-fg)"><strong>Strong signal:</strong> Priya is performing at the highest level in your cohort. She's landed an initial interview at Google. This session is about shifting from preparation to execution — and managing nerves.</p></div>
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">Latest Check-In — April 24</span><span class="badge bg">Yesterday</span></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/></svg></div><div><div class="sig-lbl">Engagement</div><div class="sig-val">Fully in it — making real progress</div></div><div class="sig-right"><span class="badge bg">Strong</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div><div><div class="sig-lbl">Goal Proximity (1–5)</div><div class="sig-val">5 out of 5</div></div><div class="sig-right"><span class="badge bg">Excellent</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><div><div class="sig-lbl">Current Blocker</div><div class="sig-val">No blockers — things are flowing</div></div><div class="sig-right"><span class="badge bg">Clear</span></div></div>
+              <div class="sig-row"><div class="sig-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="sig-lbl">Message to Coach</div><div class="sig-val" style="font-weight:400;font-size:.87rem">"I have a Google screening call on May 3rd!! I'm excited but terrified. I've never interviewed for a role like this."</div></div></div>
+            </div>
+            <div class="card">
+              <div class="card-hdr"><span class="card-title">Suggested Focus for This Session</span></div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="background:var(--green-bg);border-radius:var(--rs);padding:13px 15px;border-left:3px solid var(--green-fg)"><div style="font-weight:700;font-size:.86rem;color:var(--green-fg);margin-bottom:3px">1. Celebrate the milestone, then get to work</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Priya landed an interview. Take 5 minutes to genuinely celebrate this — then pivot to prep mode with her permission.</div></div>
+                <div style="background:var(--teal-pale);border-radius:var(--rs);padding:13px 15px;border-left:3px solid var(--teal)"><div style="font-weight:700;font-size:.86rem;color:var(--teal);margin-bottom:3px">2. Run a full mock screening call</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Use this session as a full simulation. Warm up, 3–4 behavioral questions, a technical question, and debrief together.</div></div>
+                <div style="background:var(--amber-bg);border-radius:var(--rs);padding:13px 15px;border-left:3px solid #D97706"><div style="font-weight:700;font-size:.86rem;color:#92400E;margin-bottom:3px">3. Address the "terrified" directly</div><div style="font-size:.8rem;color:var(--text-soft);line-height:1.5">Priya is technically ready but emotionally nervous. Normalize the nerves and build her confidence in the room — not just the content.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C SIGNALS -->
+        <div id="c-signals" class="panel">
+          <div class="pg-title">Learner Signals</div>
+          <div class="pg-sub">Activity data across your cohort. Does the story match what learners are saying?</div>
+
+          <div class="learner-tabs" id="signals-tabs">
+            <div class="l-tab sel" id="stab-jordan" onclick="selectSignal('jordan')"><div class="lav av-teal">JR</div><div><strong>Jordan Rivera</strong><em>62% readiness</em></div></div>
+            <div class="l-tab" id="stab-marcus" onclick="selectSignal('marcus')"><div class="lav" style="background:#7C3AED">MT</div><div><strong>Marcus Thomas</strong><em>38% readiness</em></div></div>
+            <div class="l-tab" id="stab-priya" onclick="selectSignal('priya')"><div class="lav" style="background:#0D9488">PS</div><div><strong>Priya Singh</strong><em>84% readiness</em></div></div>
+          </div>
+
+          <div id="sig-jordan">
+            <div class="g3">
+              <div class="stat-card"><div class="sv">8</div><div class="sl">Modules Completed</div><div class="sd up">↑ 2 last week</div></div>
+              <div class="stat-card"><div class="sv">4/5</div><div class="sl">Check-Ins Filed</div><div class="sd up">↑ 80% rate</div></div>
+              <div class="stat-card"><div class="sv">1</div><div class="sl">Missed Commitments</div><div class="sd dn">Resume bullets</div></div>
+            </div>
+            <div class="card"><div class="card-hdr"><span class="card-title">Weekly Progression</span></div><div class="mini-chart"><div class="mc-bar" style="height:40%;background:var(--teal-pale);color:var(--teal)">1</div><div class="mc-bar" style="height:55%;background:var(--teal-pale);color:var(--teal)">2</div><div class="mc-bar" style="height:70%;background:var(--teal);color:white">2</div><div class="mc-bar" style="height:90%;background:var(--teal);color:white">3</div></div><div class="mc-lbl"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span></div><p style="font-size:.78rem;color:var(--text-soft);margin-top:10px">Modules per week. Progression is increasing — activity doesn't match self-reported feeling of being "behind."</p></div>
+            <div class="card"><div class="card-hdr"><span class="card-title">Skill Gap Tracker</span></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Data Analysis & Cleaning</span><span>78%</span></div><div class="bar-track"><div class="bar-fill bar-teal" style="width:78%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Data Visualization (Tableau)</span><span>35%</span></div><div class="bar-track"><div class="bar-fill bar-teal" style="width:35%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Professional Storytelling</span><span>45%</span></div><div class="bar-track"><div class="bar-fill bar-gold" style="width:45%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>SQL & Database Basics</span><span>0%</span></div><div class="bar-track"><div class="bar-fill bar-red" style="width:2%"></div></div></div>
+            </div>
+          </div>
+
+          <div id="sig-marcus" style="display:none">
+            <div class="g3">
+              <div class="stat-card"><div class="sv">3</div><div class="sl">Modules Completed</div><div class="sd dn">↓ Stalled 2 weeks</div></div>
+              <div class="stat-card"><div class="sv">1/3</div><div class="sl">Check-Ins Filed</div><div class="sd dn">↓ 33% rate</div></div>
+              <div class="stat-card"><div class="sv">3</div><div class="sl">Missed Commitments</div><div class="sd dn">Last 2 sessions</div></div>
+            </div>
+            <div class="card"><div class="card-hdr"><span class="card-title">Weekly Progression</span></div><div class="mini-chart"><div class="mc-bar" style="height:40%;background:var(--teal);color:white">2</div><div class="mc-bar" style="height:20%;background:var(--amber-bg);color:#B45309">1</div><div class="mc-bar" style="height:5%;background:var(--red-bg);color:var(--red-fg)">0</div><div class="mc-bar" style="height:5%;background:var(--red-bg);color:var(--red-fg)">0</div></div><div class="mc-lbl"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span></div><p style="font-size:.78rem;color:var(--text-soft);margin-top:10px">Activity dropped sharply in Week 3. Something changed — the personal blocker aligns with this timeline.</p></div>
+            <div class="card"><div class="card-hdr"><span class="card-title">Skill Gap Tracker</span></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>CompTIA A+ Foundations</span><span>42%</span></div><div class="bar-track"><div class="bar-fill bar-teal" style="width:42%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Network Fundamentals</span><span>18%</span></div><div class="bar-track"><div class="bar-fill bar-gold" style="width:18%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Help Desk Communication</span><span>55%</span></div><div class="bar-track"><div class="bar-fill bar-teal" style="width:55%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Cloud Basics (AWS/Azure)</span><span>0%</span></div><div class="bar-track"><div class="bar-fill bar-red" style="width:2%"></div></div></div>
+            </div>
+          </div>
+
+          <div id="sig-priya" style="display:none">
+            <div class="g3">
+              <div class="stat-card"><div class="sv">16</div><div class="sl">Modules Completed</div><div class="sd up">↑ 4 this week</div></div>
+              <div class="stat-card"><div class="sv">5/5</div><div class="sl">Check-Ins Filed</div><div class="sd up">↑ 100% rate</div></div>
+              <div class="stat-card"><div class="sv">0</div><div class="sl">Missed Commitments</div><div class="sd up">Perfect streak</div></div>
+            </div>
+            <div class="card"><div class="card-hdr"><span class="card-title">Weekly Progression</span></div><div class="mini-chart"><div class="mc-bar" style="height:50%;background:var(--teal-pale);color:var(--teal)">3</div><div class="mc-bar" style="height:65%;background:var(--teal);color:white">4</div><div class="mc-bar" style="height:75%;background:var(--teal);color:white">4</div><div class="mc-bar" style="height:90%;background:var(--green-fg);color:white">5</div></div><div class="mc-lbl"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span></div><p style="font-size:.78rem;color:var(--text-soft);margin-top:10px">Consistent, increasing output. Priya is accelerating into the finish line — this is a learner ready for interviews.</p></div>
+            <div class="card"><div class="card-hdr"><span class="card-title">Skill Gap Tracker</span></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Advanced SQL</span><span>88%</span></div><div class="bar-track"><div class="bar-fill bar-teal" style="width:88%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Data Visualization (Looker)</span><span>79%</span></div><div class="bar-track"><div class="bar-fill bar-teal" style="width:79%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Statistical Analysis (Python)</span><span>72%</span></div><div class="bar-track"><div class="bar-fill bar-teal" style="width:72%"></div></div></div>
+              <div class="skill-bar"><div class="skill-bar-top"><span>Interview Storytelling</span><span>65%</span></div><div class="bar-track"><div class="bar-fill bar-gold" style="width:65%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C LOG RECAP -->
+        <div id="c-recap" class="panel">
+          <div class="pg-title">Log Session Recap</div>
+          <div class="pg-sub">Capture what happened in today's 1:1. Your learner will see this immediately.</div>
+          <div class="card">
+            <div class="g2" style="margin-bottom:14px">
+              <div><label class="lbl">Learner</label><select id="recap-learner"><option>Jordan Rivera</option><option>Marcus Thomas</option><option>Priya Singh</option></select></div>
+              <div><label class="lbl">Session Date</label><input type="date" id="recap-date"></div>
+            </div>
+            <div class="g2" style="margin-bottom:14px">
+              <div><label class="lbl">Session Length</label><select id="recap-len"><option>30 minutes</option><option selected>45 minutes</option><option>60 minutes</option></select></div>
+              <div><label class="lbl">Session Tone</label>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px">
+                  <button class="mc-opt btn-sm" style="width:auto" onclick="selMC(this,'tone')">🌱 Breakthrough</button>
+                  <button class="mc-opt btn-sm" style="width:auto" onclick="selMC(this,'tone')">⚡ Energized</button>
+                  <button class="mc-opt btn-sm" style="width:auto" onclick="selMC(this,'tone')">😐 Steady</button>
+                  <button class="mc-opt btn-sm" style="width:auto" onclick="selMC(this,'tone')">😟 Concerned</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-bottom:14px"><label class="lbl">What did you discuss?</label><textarea id="recap-disc" placeholder="Summarize the main themes and moments from the session..."></textarea></div>
+            <div style="margin-bottom:14px">
+              <label class="lbl">Learner Commitments Before Next Session</label>
+              <div id="recap-commits" style="display:flex;flex-direction:column;gap:7px;margin-bottom:8px">
+                <input type="text" placeholder="e.g. Rewrite 2 resume bullets using STAR format">
+                <input type="text" placeholder="e.g. Complete Module 6">
+              </div>
+              <button class="btn btn-s btn-sm" onclick="addCommit()">+ Add Another</button>
+            </div>
+            <div style="margin-bottom:18px"><label class="lbl">Your Private Coaching Note (only you see this)</label><textarea id="recap-note" placeholder="Your honest assessment — strategy, concerns, what to watch for next session..." style="height:80px"></textarea></div>
+            <div style="margin-bottom:18px"><label class="lbl">Public Note to Learner</label><textarea id="recap-public" placeholder="An encouraging, honest note for your learner to read after the session..." style="height:80px"></textarea></div>
+            <button class="btn btn-p" onclick="submitRecap()"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save Recap — Learner Will See This</button>
+          </div>
+        </div>
+
+        <!-- C MESSAGES -->
+        <div id="c-messages" class="panel">
+          <div class="pg-title">Messages</div>
+          <div class="pg-sub">Stay connected with your learners between sessions.</div>
+
+          <div class="learner-tabs" id="msg-tabs">
+            <div class="l-tab sel" id="mtab-jordan" onclick="selectMsg('jordan')"><div class="lav av-teal">JR</div><div><strong>Jordan Rivera</strong><em>Active</em></div></div>
+            <div class="l-tab" id="mtab-marcus" onclick="selectMsg('marcus')"><div class="lav" style="background:#7C3AED">MT</div><div><strong>Marcus Thomas</strong><em style="color:var(--red-fg)">Unread</em></div></div>
+            <div class="l-tab" id="mtab-priya" onclick="selectMsg('priya')"><div class="lav" style="background:#0D9488">PS</div><div><strong>Priya Singh</strong><em style="color:var(--green-fg)">Unread</em></div></div>
+          </div>
+
+          <!-- Jordan thread -->
+          <div id="cmt-jordan" class="card">
+            <div class="card-hdr"><span class="card-title">Jordan Rivera</span><span class="badge bt">● Active</span></div>
+            <div class="msg-thread">
+              <div class="msg-bubble msg-out"><div>Hey Jordan! Just wanted to check in — how did Module 5 go? I saw you had it on deck for this week.</div><div class="msg-meta">You · Apr 23, 10:14 AM</div></div>
+              <div class="msg-bubble msg-in"><div>It actually went really well! Got a 91% which surprised me honestly. The data cleaning section finally clicked.</div><div class="msg-meta">Jordan · Apr 23, 11:02 AM</div></div>
+              <div class="msg-bubble msg-out"><div>91%?! That's amazing, Jordan. That's not luck — that's preparation. I'm putting that front and center in our next session. 🎉</div><div class="msg-meta">You · Apr 23, 11:15 AM</div></div>
+            </div>
+            <div class="msg-compose"><textarea id="c-msg-jordan" placeholder="Message Jordan..." style="height:72px"></textarea><button class="btn btn-p" onclick="sendCoachMsg('jordan')"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+          </div>
+
+          <!-- Marcus thread -->
+          <div id="cmt-marcus" class="card" style="display:none">
+            <div class="card-hdr"><span class="card-title">Marcus Thomas</span><span class="badge ba">● Unread</span></div>
+            <div class="msg-thread">
+              <div class="msg-bubble msg-in"><div>Hey Coach Taysia. I know I've been MIA. Things at home got really hard. I feel bad about falling behind.</div><div class="msg-meta">Marcus · Apr 20, 8:45 PM</div></div>
+              <div class="unread-line">Unread</div>
+              <div class="msg-bubble msg-in"><div>I want to catch up but I don't know where to start. Is it too late?</div><div class="msg-meta">Marcus · Apr 22, 7:12 PM</div></div>
+            </div>
+            <div class="msg-compose"><textarea id="c-msg-marcus" placeholder="Message Marcus..." style="height:72px"></textarea><button class="btn btn-p" onclick="sendCoachMsg('marcus')"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+          </div>
+
+          <!-- Priya thread -->
+          <div id="cmt-priya" class="card" style="display:none">
+            <div class="card-hdr"><span class="card-title">Priya Singh</span><span class="badge bg">● Active</span></div>
+            <div class="msg-thread">
+              <div class="msg-bubble msg-out"><div>Priya — I just reviewed your latest check-in. You're doing incredible work. Let's make sure we use our next session to prep for that Google call.</div><div class="msg-meta">You · Apr 24, 3:00 PM</div></div>
+              <div class="unread-line">Unread</div>
+              <div class="msg-bubble msg-in"><div>Thank you!! I'm so nervous but excited. I've been practicing my answers every night. Can we do a full mock call during our 1:1?</div><div class="msg-meta">Priya · Apr 24, 4:22 PM</div></div>
+            </div>
+            <div class="msg-compose"><textarea id="c-msg-priya" placeholder="Message Priya..." style="height:72px"></textarea><button class="btn btn-p" onclick="sendCoachMsg('priya')"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+          </div>
+        </div>
+
+        <!-- C ARCHIVE -->
+        <div id="c-history" class="panel">
+          <div class="pg-title">Session Archive</div>
+          <div class="pg-sub">Every session, every learner — a persistent coaching record over time.</div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Jordan Rivera</span><span class="badge bt">6 sessions</span></div>
+            <div class="hist-row"><span class="hist-date">Apr 22</span><span class="hist-title">Resume Review + Interview Strategy</span><span class="badge bg">⚡ Energized</span></div>
+            <div class="hist-row"><span class="hist-date">Apr 8</span><span class="hist-title">Goal Alignment + Roadblock Check</span><span class="badge ba">😐 Steady</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 25</span><span class="hist-title">Coursework Review — Midpoint Check</span><span class="badge bg">🌱 Breakthrough</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 11</span><span class="hist-title">Kickoff — Goal Setting</span><span class="badge bt">Milestone</span></div>
+            <div style="background:var(--teal-pale);border-radius:var(--rs);padding:13px 15px;margin-top:14px"><div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:4px">Coaching Pattern Note</div><div style="font-size:.85rem;color:var(--navy);line-height:1.6">Consistent theme: Jordan performs well technically but undersells themselves. Confidence coaching is the primary lever. Module completion is strong; professional storytelling is the gap.</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Marcus Thomas</span><span class="badge ba">3 sessions</span></div>
+            <div class="hist-row"><span class="hist-date">Apr 8</span><span class="hist-title">Personal Check-In + Progress Review</span><span class="badge ba">😟 Concerned</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 28</span><span class="hist-title">Study Plan Review + Accountability Reset</span><span class="badge ba">😐 Steady</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 14</span><span class="hist-title">Kickoff — Goal Setting</span><span class="badge bt">Milestone</span></div>
+            <div style="background:var(--amber-bg);border-radius:var(--rs);padding:13px 15px;margin-top:14px"><div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#92400E;margin-bottom:4px">Coaching Pattern Note</div><div style="font-size:.85rem;color:var(--navy);line-height:1.6">Marcus shows strong motivation in sessions but struggles with follow-through outside them. External life stressors are a consistent barrier. Human-first approach is essential before any progress conversation.</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><span class="card-title">Priya Singh</span><span class="badge bg">8 sessions</span></div>
+            <div class="hist-row"><span class="hist-date">Apr 22</span><span class="hist-title">Advanced SQL Review + Interview Prep</span><span class="badge bg">⚡ Energized</span></div>
+            <div class="hist-row"><span class="hist-date">Apr 8</span><span class="hist-title">Portfolio Review + Storytelling</span><span class="badge bg">🌱 Breakthrough</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 25</span><span class="hist-title">Goal Refinement — Google Target Set</span><span class="badge bg">🌱 Breakthrough</span></div>
+            <div class="hist-row"><span class="hist-date">Mar 11</span><span class="hist-title">Kickoff — Goal Setting</span><span class="badge bt">Milestone</span></div>
+            <div style="background:var(--green-bg);border-radius:var(--rs);padding:13px 15px;margin-top:14px"><div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green-fg);margin-bottom:4px">Coaching Pattern Note</div><div style="font-size:.85rem;color:var(--navy);line-height:1.6">Priya is a model learner — self-directed, consistent, and coachable. Primary coaching role has shifted from motivation to strategic career positioning. Focus now: interview execution and offer negotiation.</div></div>
+          </div>
+        </div>
+
       </div>
-
-      <!-- PRE-WORK -->
-      <div id="c-prework" class="panel">
-        <div class="page-title">Session Pre-Work</div>
-        <div class="page-sub">Jordan's check-in responses from the past 7 days. Read this before your 1:1.</div>
-
-        <div class="tension-banner">
-          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <p><strong>Coaching signal:</strong> Jordan rates their goal proximity at 3/5 but their activity log shows strong module completion. There may be a confidence gap worth exploring — what they're doing doesn't match how they feel about it.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Latest Check-In — April 25, 2025</span>
-            <span class="card-badge badge-teal">2 days ago</span>
-          </div>
-
-          <div class="signal-row">
-            <div class="signal-icon"><svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/></svg></div>
-            <div>
-              <div class="signal-label">Engagement This Week</div>
-              <div class="signal-value">Mostly on track, a few slow days</div>
-            </div>
-            <span class="signal-note card-badge badge-amber">Watch</span>
-          </div>
-
-          <div class="signal-row">
-            <div class="signal-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-            <div>
-              <div class="signal-label">Closeness to Goal (1–5)</div>
-              <div class="signal-value">3 out of 5</div>
-            </div>
-            <span class="signal-note card-badge badge-amber">⚠ Confidence gap</span>
-          </div>
-
-          <div class="signal-row">
-            <div class="signal-icon"><svg viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-            <div>
-              <div class="signal-label">Current Blocker</div>
-              <div class="signal-value">Time — my schedule is packed</div>
-            </div>
-            <span class="signal-note card-badge badge-red">Active</span>
-          </div>
-
-          <div class="signal-row">
-            <div class="signal-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-            <div>
-              <div class="signal-label">Progress Win This Week</div>
-              <div class="signal-value" style="font-size:.85rem;font-weight:400;color:var(--text)">"Finished module 5 and got a 91%. Really proud of that score."</div>
-            </div>
-            <span class="signal-note card-badge badge-green">Win</span>
-          </div>
-
-          <div class="signal-row">
-            <div class="signal-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-            <div>
-              <div class="signal-label">Message to Coach</div>
-              <div class="signal-value" style="font-size:.85rem;font-weight:400;color:var(--text)">"I feel like I know the material but I don't know how to talk about it in interviews. That scares me."</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Suggested Coaching Focus for This Session</span>
-          </div>
-          <p style="font-size:.88rem;color:var(--text-soft);line-height:1.65;margin-bottom:14px;">Based on what Jordan shared, here are three areas worth leaning into today:</p>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <div style="background:var(--teal-pale);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--teal);">
-              <div style="font-weight:700;font-size:.88rem;color:var(--teal);margin-bottom:4px;">1. Name the confidence gap</div>
-              <div style="font-size:.82rem;color:var(--text-soft);line-height:1.5;">Jordan scored 91% but feels 3/5 close to the goal. Surface this. Help them see that competence is building even when confidence lags.</div>
-            </div>
-            <div style="background:var(--amber-soft);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid #D97706;">
-              <div style="font-weight:700;font-size:.88rem;color:#92400E;margin-bottom:4px;">2. Address the interview fear directly</div>
-              <div style="font-size:.82rem;color:var(--text-soft);line-height:1.5;">Jordan explicitly said "that scares me." This is the session to start building their interview story with a live practice question.</div>
-            </div>
-            <div style="background:var(--gray-100);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--gray-400);">
-              <div style="font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:4px;">3. Time management — practical, not preachy</div>
-              <div style="font-size:.82rem;color:var(--text-soft);line-height:1.5;">The time blocker is real. Don't dismiss it. Ask Jordan to walk through a typical week and find 3 slots together.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SIGNALS -->
-      <div id="c-signals" class="panel">
-        <div class="page-title">Learner Signals</div>
-        <div class="page-sub">Jordan's activity data over the past 4 weeks. Does the story match the check-ins?</div>
-
-        <div class="grid-3">
-          <div class="stat-card">
-            <div class="stat-card-value">8</div>
-            <div class="stat-card-label">Modules Completed</div>
-            <div class="stat-card-delta delta-up">↑ 2 last week</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-value">4/5</div>
-            <div class="stat-card-label">Check-Ins Filed</div>
-            <div class="stat-card-delta delta-up">↑ 80% rate</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-value">1</div>
-            <div class="stat-card-label">Missed Commitments</div>
-            <div class="stat-card-delta delta-down">Resume bullets</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Progression Trend</span>
-          </div>
-          <!-- Minimal chart bars -->
-          <div style="display:flex;align-items:flex-end;gap:8px;height:80px;margin-bottom:8px;">
-            <div style="flex:1;background:var(--teal-pale);border-radius:4px 4px 0 0;height:40%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:.65rem;color:var(--teal);font-weight:700;">1</div>
-            <div style="flex:1;background:var(--teal-pale);border-radius:4px 4px 0 0;height:55%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:.65rem;color:var(--teal);font-weight:700;">2</div>
-            <div style="flex:1;background:var(--teal);border-radius:4px 4px 0 0;height:70%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:.65rem;color:white;font-weight:700;">2</div>
-            <div style="flex:1;background:var(--teal);border-radius:4px 4px 0 0;height:90%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:.65rem;color:white;font-weight:700;">3</div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <div style="flex:1;text-align:center;font-size:.72rem;color:var(--text-soft);">Week 1</div>
-            <div style="flex:1;text-align:center;font-size:.72rem;color:var(--text-soft);">Week 2</div>
-            <div style="flex:1;text-align:center;font-size:.72rem;color:var(--text-soft);">Week 3</div>
-            <div style="flex:1;text-align:center;font-size:.72rem;color:var(--text-soft);">Week 4</div>
-          </div>
-          <p style="font-size:.8rem;color:var(--text-soft);margin-top:12px;">Modules completed per week. Progression is increasing — activity does not match self-reported feeling of being "behind."</p>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Skill Gap Tracker</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:5px;"><span style="font-weight:600;color:var(--navy);">SQL & Database Basics</span><span style="color:var(--text-soft);">Not Started</span></div>
-              <div style="height:6px;background:var(--gray-200);border-radius:3px;"><div style="width:0%;height:100%;background:var(--teal);border-radius:3px;"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:5px;"><span style="font-weight:600;color:var(--navy);">Data Visualization (Tableau)</span><span style="color:var(--text-soft);">35%</span></div>
-              <div style="height:6px;background:var(--gray-200);border-radius:3px;"><div style="width:35%;height:100%;background:var(--teal);border-radius:3px;"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:5px;"><span style="font-weight:600;color:var(--navy);">Data Analysis & Cleaning</span><span style="color:var(--text-soft);">78%</span></div>
-              <div style="height:6px;background:var(--gray-200);border-radius:3px;"><div style="width:78%;height:100%;background:var(--teal);border-radius:3px;"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:5px;"><span style="font-weight:600;color:var(--navy);">Professional Storytelling</span><span style="color:var(--text-soft);">45%</span></div>
-              <div style="height:6px;background:var(--gray-200);border-radius:3px;"><div style="width:45%;height:100%;background:var(--gold);border-radius:3px;"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- LOG SESSION RECAP -->
-      <div id="c-recap" class="panel">
-        <div class="page-title">Log Session Recap</div>
-        <div class="page-sub">Capture what happened in today's 1:1. Jordan will see this immediately.</div>
-
-        <div class="card">
-          <div class="grid-2" style="margin-bottom:16px;">
-            <div>
-              <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:6px;">Session Date</label>
-              <input type="date" id="session-date" style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;background:var(--white);">
-            </div>
-            <div>
-              <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:6px;">Session Length</label>
-              <select id="session-length" style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;background:var(--white);">
-                <option>30 minutes</option>
-                <option selected>45 minutes</option>
-                <option>60 minutes</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="margin-bottom:16px;">
-            <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:6px;">What did you discuss?</label>
-            <textarea id="session-discussion" placeholder="Summarize the main themes and moments from the session..."></textarea>
-          </div>
-
-          <div style="margin-bottom:16px;">
-            <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:8px;">Jordan's Commitments Before Next Session</label>
-            <div id="commitments-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
-              <input type="text" class="commitment-input" placeholder="e.g. Rewrite 2 resume bullets using STAR format" style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;background:var(--white);">
-              <input type="text" class="commitment-input" placeholder="e.g. Complete Module 6" style="width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;background:var(--white);">
-            </div>
-            <button class="btn btn-secondary btn-sm" onclick="addCommitmentField()">+ Add Another</button>
-          </div>
-
-          <div style="margin-bottom:20px;">
-            <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:6px;">Your Private Coach Note</label>
-            <textarea id="coach-note" placeholder="What's your honest read on where Jordan is? What's the coaching strategy for next session?" style="height:90px;"></textarea>
-          </div>
-
-          <div style="margin-bottom:20px;">
-            <label style="font-size:.78rem;font-weight:600;color:var(--text-soft);display:block;margin-bottom:6px;">Overall Session Tone</label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="mc-option" style="width:auto;padding:8px 16px;" onclick="selectMC(this,'tone')">🌱 Breakthrough</button>
-              <button class="mc-option" style="width:auto;padding:8px 16px;" onclick="selectMC(this,'tone')">⚡ Energized</button>
-              <button class="mc-option" style="width:auto;padding:8px 16px;" onclick="selectMC(this,'tone')">😐 Steady</button>
-              <button class="mc-option" style="width:auto;padding:8px 16px;" onclick="selectMC(this,'tone')">😟 Concerned</button>
-            </div>
-          </div>
-
-          <button class="btn btn-primary" onclick="submitRecap()">
-            Save Recap — Jordan Will See This
-            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- SESSION ARCHIVE -->
-      <div id="c-history" class="panel">
-        <div class="page-title">Session Archive</div>
-        <div class="page-sub">A persistent record of every session with Jordan — how the journey has built over time.</div>
-
-        <div class="card">
-          <div class="history-row">
-            <span class="history-date">Apr 22</span>
-            <span class="history-title">Resume Review + Interview Strategy</span>
-            <span class="history-chip badge-green">Energized</span>
-          </div>
-          <div class="history-row">
-            <span class="history-date">Apr 8</span>
-            <span class="history-title">Goal Alignment + Roadblock Check</span>
-            <span class="history-chip badge-amber">Steady</span>
-          </div>
-          <div class="history-row">
-            <span class="history-date">Mar 25</span>
-            <span class="history-title">Coursework Review — Midpoint Check</span>
-            <span class="history-chip badge-green">Breakthrough</span>
-          </div>
-          <div class="history-row">
-            <span class="history-date">Mar 11</span>
-            <span class="history-title">Kickoff — Goal Setting</span>
-            <span class="history-chip badge-teal">Milestone</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Coaching Pattern Notes</span>
-          </div>
-          <p style="font-size:.88rem;color:var(--text-soft);line-height:1.65;margin-bottom:12px;">Across 6 sessions, a consistent theme has emerged: Jordan performs well technically but undersells themselves. Confidence coaching is the primary lever. Module completion is strong; professional storytelling is the gap.</p>
-          <div style="background:var(--teal-pale);border-radius:var(--radius-sm);padding:14px 16px;">
-            <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:4px;">Coaching Strategy</div>
-            <div style="font-size:.86rem;color:var(--navy);line-height:1.6;">Consistently validate progress. Use data against the self-doubt. Move interview prep from concept to practice. Build Jordan's vocabulary for talking about their work.</div>
-          </div>
-        </div>
-      </div>
-
-    </main>
+    </div>
   </div>
 </div>
 
 <!-- TOAST -->
-<div id="toast">
-  <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-  <span id="toast-msg">Saved successfully.</span>
-</div>
+<div id="toast"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span id="toast-msg">Saved.</span></div>
 
 <script>
-  let currentRole = null;
+// ─── INIT ───
+const today = new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type=date]').forEach(i => i.value = today);
 
-  // Set today's date in inputs
-  const today = new Date().toISOString().split('T')[0];
-  document.querySelectorAll('input[type="date"]').forEach(i => i.value = today);
+// ─── ROUTING ───
+function enterAs(role) {
+  document.getElementById('gate').classList.remove('on');
+  document.getElementById(role + '-app').classList.add('on');
+  // ensure first panel visible
+  if (role === 'learner') lNav('l-home');
+  else cNav('c-home');
+}
 
-  function enterPortal(role) {
-    currentRole = role;
-    const gate = document.getElementById('gate');
-    gate.classList.add('fade-out');
-    setTimeout(() => { gate.style.display = 'none'; }, 500);
-    document.getElementById(role + '-app').classList.add('active');
+function goGate() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById('gate').classList.add('on');
+}
+
+function logout() {
+  goGate();
+  toast('You have been logged out. See you soon!');
+}
+
+// ─── LEARNER NAV ───
+const lPanels = ['l-home','l-checkin','l-journey','l-strategies','l-recap','l-messages'];
+const lNavIds = {'l-home':'ln-home','l-checkin':'ln-checkin','l-journey':'ln-journey','l-strategies':'ln-strategies','l-recap':'ln-recap','l-messages':'ln-messages'};
+
+function lNav(id) {
+  lPanels.forEach(p => {
+    const el = document.getElementById(p);
+    if (el) el.classList.remove('act');
+  });
+  Object.values(lNavIds).forEach(n => {
+    const el = document.getElementById(n);
+    if (el) el.classList.remove('act');
+  });
+  const panel = document.getElementById(id);
+  if (panel) panel.classList.add('act');
+  const nav = document.getElementById(lNavIds[id]);
+  if (nav) nav.classList.add('act');
+  // clear message badge if opening messages
+  if (id === 'l-messages') {
+    const b = document.getElementById('l-msg-badge');
+    if (b) b.style.display = 'none';
+    const hb = document.querySelector('#learner-app .msg-dot');
+    if (hb) hb.dataset.count = '0';
   }
+}
 
-  function goToGate() {
-    document.querySelectorAll('.app').forEach(a => a.classList.remove('active'));
-    const gate = document.getElementById('gate');
-    gate.style.display = 'flex';
-    gate.classList.remove('fade-out');
-    gate.style.opacity = '1';
+// ─── COACH NAV ───
+const cPanels = ['c-home','c-prework','c-signals','c-recap','c-messages','c-history'];
+const cNavIds = {'c-home':'cn-home','c-prework':'cn-prework','c-signals':'cn-signals','c-recap':'cn-recap','c-messages':'cn-messages','c-history':'cn-history'};
+
+function cNav(id) {
+  cPanels.forEach(p => {
+    const el = document.getElementById(p);
+    if (el) el.classList.remove('act');
+  });
+  Object.values(cNavIds).forEach(n => {
+    const el = document.getElementById(n);
+    if (el) el.classList.remove('act');
+  });
+  const panel = document.getElementById(id);
+  if (panel) panel.classList.add('act');
+  const nav = document.getElementById(cNavIds[id]);
+  if (nav) nav.classList.add('act');
+  if (id === 'c-messages') {
+    const b = document.getElementById('c-msg-badge');
+    if (b) b.style.display = 'none';
+    const hb = document.querySelector('#coach-app .msg-dot');
+    if (hb) hb.dataset.count = '0';
   }
+}
 
-  function showPanel(role, panelId) {
-    // Deactivate nav
-    const app = document.getElementById(role + '-app');
-    app.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+// ─── LEARNER SELECTOR (coach) ───
+function selectLearner(name) {
+  ['jordan','marcus','priya'].forEach(n => {
+    const tab = document.getElementById('tab-' + n);
+    const pw = document.getElementById('pw-' + n);
+    if (tab) tab.classList.toggle('sel', n === name);
+    if (pw) pw.style.display = n === name ? 'block' : 'none';
+  });
+}
 
-    // Deactivate panels
-    app.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+function selectSignal(name) {
+  ['jordan','marcus','priya'].forEach(n => {
+    const tab = document.getElementById('stab-' + n);
+    const sig = document.getElementById('sig-' + n);
+    if (tab) tab.classList.toggle('sel', n === name);
+    if (sig) sig.style.display = n === name ? 'block' : 'none';
+  });
+}
 
-    // Activate panel
-    const panel = document.getElementById(panelId);
-    if (panel) panel.classList.add('active');
+function selectMsg(name) {
+  ['jordan','marcus','priya'].forEach(n => {
+    const tab = document.getElementById('mtab-' + n);
+    const cmt = document.getElementById('cmt-' + n);
+    if (tab) tab.classList.toggle('sel', n === name);
+    if (cmt) cmt.style.display = n === name ? 'block' : 'none';
+  });
+}
 
-    // Activate nav item that triggered this
-    app.querySelectorAll('.nav-item').forEach(n => {
-      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(panelId)) {
-        n.classList.add('active');
-      }
-    });
-  }
+// ─── MC / SCALE ───
+function selMC(el, group) {
+  const container = el.closest('.qcard') || el.closest('.card') || el.parentElement;
+  container.querySelectorAll('.mc-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+}
 
-  function selectMC(el, group) {
-    const parent = el.closest('.question-card') || el.closest('.card') || document.body;
-    parent.querySelectorAll('[onclick*="' + group + '"]').forEach(o => o.classList.remove('selected'));
-    el.classList.add('selected');
-  }
+function selScale(el, group) {
+  const container = el.closest('.qcard');
+  container.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
 
-  function selectScale(el, group) {
-    const parent = el.closest('.question-card');
-    parent.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
-    el.classList.add('selected');
-  }
+// ─── CHECK-IN SUBMIT ───
+function submitCheckin() {
+  document.getElementById('checkin-form').style.display = 'none';
+  document.getElementById('checkin-done').style.display = 'block';
+  toast('Check-in submitted. Coach Taysia will see this before your next session.');
+}
 
-  function submitCheckin() {
-    document.getElementById('checkin-form').style.display = 'none';
-    document.getElementById('checkin-done').style.display = 'block';
-    showToast('Check-in submitted. Your coach will see this before your next session.');
-  }
+// ─── JOURNEY ENTRY ───
+function addEntry() {
+  const type = document.getElementById('etype').value;
+  const note = document.getElementById('enote').value.trim();
+  const date = document.getElementById('edate').value;
+  if (!note) { toast('Please add a note to describe your entry.'); return; }
+  const isMile = ['Module Completed','Certification Earned'].includes(type);
+  const icon = isMile
+    ? `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+    : `<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+  const html = `<div class="tj-item" style="animation:fs .3s ease"><div class="tj-dot ${isMile?'star':''}">${icon}</div><div class="tj-body"><div class="tj-date">${fmtDate(date)}</div><div class="tj-title">${type}</div><div class="tj-note">${note}</div></div></div>`;
+  document.getElementById('journey-list').insertAdjacentHTML('afterbegin', html);
+  document.getElementById('enote').value = '';
+  toast('Entry added to your progress log.');
+}
 
-  function addJourneyEntry() {
-    const type = document.getElementById('entry-type').value;
-    const note = document.getElementById('entry-note').value.trim();
-    const date = document.getElementById('entry-date').value;
-    if (!note) { showToast('Add a note to describe your entry.'); return; }
+// ─── COMMIT FIELDS ───
+function addCommit() {
+  const inp = document.createElement('input');
+  inp.type = 'text';
+  inp.placeholder = 'Add another commitment...';
+  document.getElementById('recap-commits').appendChild(inp);
+}
 
-    const isMilestone = ['Module Completed','Certification Earned'].includes(type);
-    const icon = isMilestone
-      ? `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
-      : `<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+// ─── RECAP SUBMIT ───
+function submitRecap() {
+  const disc = document.getElementById('recap-disc').value.trim();
+  if (!disc) { toast('Please add session notes before saving.'); return; }
+  toast('Session recap saved. Your learner can now see this.');
+  ['recap-disc','recap-note','recap-public'].forEach(id => { document.getElementById(id).value = ''; });
+  document.querySelectorAll('#recap-commits input').forEach(i => i.value = '');
+}
 
-    const html = `
-      <div class="journey-item" style="animation:fadeSlide .3s ease;">
-        <div class="journey-dot ${isMilestone ? 'milestone' : ''}">${icon}</div>
-        <div class="journey-content">
-          <div class="journey-date">${formatDate(date)}</div>
-          <div class="journey-title">${type}</div>
-          <div class="journey-note">${note}</div>
-        </div>
-      </div>`;
+// ─── MESSAGING ───
+function sendLearnerMsg() {
+  const inp = document.getElementById('l-msg-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  const thread = document.getElementById('l-thread');
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble msg-out';
+  bubble.innerHTML = `<div>${text}</div><div class="msg-meta">You · Just now</div>`;
+  thread.appendChild(bubble);
+  thread.scrollTop = thread.scrollHeight;
+  inp.value = '';
+  toast('Message sent to Coach Taysia.');
+}
 
-    document.getElementById('journey-list').insertAdjacentHTML('afterbegin', html);
-    document.getElementById('entry-note').value = '';
-    showToast('Entry added to your progress log.');
-  }
+function sendCoachMsg(learner) {
+  const inp = document.getElementById('c-msg-' + learner);
+  const text = inp.value.trim();
+  if (!text) return;
+  const thread = inp.closest('.card').querySelector('.msg-thread');
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble msg-out';
+  const names = {jordan:'Jordan',marcus:'Marcus',priya:'Priya'};
+  bubble.innerHTML = `<div>${text}</div><div class="msg-meta">You · Just now</div>`;
+  thread.appendChild(bubble);
+  thread.scrollTop = thread.scrollHeight;
+  inp.value = '';
+  toast(`Message sent to ${names[learner]}.`);
+}
 
-  function addCommitmentField() {
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.className = 'commitment-input';
-    input.placeholder = 'Add another commitment...';
-    input.style.cssText = 'width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-family:\'DM Sans\',sans-serif;font-size:.88rem;color:var(--text);outline:none;background:var(--white);';
-    document.getElementById('commitments-list').appendChild(input);
-  }
+// ─── UTILS ───
+function toast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3400);
+}
 
-  function submitRecap() {
-    const disc = document.getElementById('session-discussion').value.trim();
-    if (!disc) { showToast('Please add session notes before saving.'); return; }
-    showToast('Session recap saved. Jordan can now see this.');
-    document.getElementById('session-discussion').value = '';
-    document.getElementById('coach-note').value = '';
-    document.querySelectorAll('.commitment-input').forEach(i => i.value = '');
-  }
-
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    document.getElementById('toast-msg').textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3500);
-  }
-
-  function formatDate(dateStr) {
-    if (!dateStr) return '';
-    const d = new Date(dateStr + 'T00:00:00');
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  }
+function fmtDate(d) {
+  if (!d) return '';
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
 </script>
 </body>
 </html>
